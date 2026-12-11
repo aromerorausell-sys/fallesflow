@@ -45,18 +45,21 @@
     <g class="sil sil-cerca">
       <path d="M1040 600 L1080 540 H1520 L1560 600 Z"/>
       <path d="M1110 545 L1140 500 H1460 L1490 545 Z"/>
-      <!-- ninot principal -->
-      <ellipse cx="1300" cy="410" rx="95" ry="110"/>
-      <circle cx="1300" cy="250" r="72"/>
-      <path d="M1222 210 Q1300 120 1378 210 Q1300 190 1222 210 Z"/>
-      <path d="M1210 200 H1390 V214 H1210 Z"/>
-      <path d="M1385 360 Q1450 300 1470 230" stroke-width="30" fill="none" stroke-linecap="round" class="sil-trazo"/>
-      <path d="M1470 230 L1430 160 Q1470 150 1510 160 Z"/>
-      <path d="M1215 370 Q1160 420 1150 480" stroke-width="28" fill="none" stroke-linecap="round" class="sil-trazo"/>
+      <!-- ninot principal: fallera con peineta, abanico y falda de volantes -->
+      <path d="M1220 540 Q1225 420 1260 380 L1340 380 Q1375 420 1380 540 Z"/>
+      <path d="M1236 470 Q1300 455 1364 470 L1372 500 Q1300 486 1228 500 Z" class="sil-luz"/>
+      <path d="M1270 380 Q1265 330 1278 310 L1322 310 Q1335 330 1330 380 Z"/>
+      <ellipse cx="1300" cy="270" rx="38" ry="44"/>
+      <path d="M1262 250 Q1300 196 1338 250 Q1300 232 1262 250 Z"/>
+      <path d="M1276 214 L1300 150 L1324 214 Z"/>
+      <circle cx="1266" cy="262" r="15"/><circle cx="1334" cy="262" r="15"/>
+      <path d="M1330 330 Q1380 320 1404 288" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M1404 288 L1372 244 A54 54 0 0 1 1448 262 Z"/>
+      <path d="M1270 330 Q1235 360 1232 400" stroke-width="16" fill="none" stroke-linecap="round"/>
       <!-- ninots pequeños -->
       <circle cx="1160" cy="455" r="24"/><ellipse cx="1160" cy="495" rx="26" ry="22"/>
       <circle cx="1450" cy="462" r="22"/><ellipse cx="1450" cy="498" rx="24" ry="20"/>
-      <circle cx="1235" cy="480" r="16"/><circle cx="1372" cy="484" r="16"/>
+      
     </g></svg>`;
   hero.querySelector(".capa-lejos").innerHTML = lejos;
   hero.querySelector(".capa-medio").innerHTML = medio;

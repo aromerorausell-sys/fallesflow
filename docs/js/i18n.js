@@ -4,7 +4,7 @@ const IDIOMAS = {es: "Español", va: "Valencià", en: "English", de: "Deutsch", 
 
 const T = {
   es: {
-    lema: "Fallas 2027 · 15-19 de marzo · València",
+    lema: "Fallas 2027 · 15-19 de marzo · València", credito: "Imagen de la Cremà generada con IA",
     escenas: {
       bienvenida: ["BIENVENIDO A LAS FALLAS", "La fiesta del fuego. Te decimos qué calles estarán cortadas cada hora para que no te pierdas nada."],
       mascleta: ["MASCLETÀ", "14:00 en la Plaza del Ayuntamiento. Pólvora que se siente en el pecho."],
@@ -57,7 +57,7 @@ const T = {
     actos: {mascleta: "Mascletà en la Plaza del Ayuntamiento", planta: "Plantà de las fallas", ofrenda: "Ofrenda de flores", finOfrenda: "Final de la Ofrenda", nit: "Nit del Foc", castillo: "Castillo de fuegos", cabalgata: "Cabalgata del Fuego", crema: "Cremà de las fallas"}
   },
   va: {
-    lema: "Falles 2027 · 15-19 de març · València",
+    lema: "Falles 2027 · 15-19 de març · València", credito: "Imatge de la Cremà generada amb IA",
     escenas: {
       bienvenida: ["BENVINGUTS A LES FALLES", "La festa del foc. Et diem quins carrers estaran tallats cada hora perquè no et perdes res."],
       mascleta: ["MASCLETÀ", "14:00 a la plaça de l'Ajuntament. Pólvora que se sent al pit."],
@@ -110,7 +110,7 @@ const T = {
     actos: {mascleta: "Mascletà a la plaça de l'Ajuntament", planta: "Plantà de les falles", ofrenda: "Ofrena de flors", finOfrenda: "Final de l'Ofrena", nit: "Nit del Foc", castillo: "Castell de focs", cabalgata: "Cavalcada del Foc", crema: "Cremà de les falles"}
   },
   en: {
-    lema: "Fallas 2027 · 15-19 March · Valencia",
+    lema: "Fallas 2027 · 15-19 March · Valencia", credito: "Cremà image generated with AI",
     escenas: {
       bienvenida: ["WELCOME TO LAS FALLAS", "Valencia's festival of fire. We tell you which streets will be closed, hour by hour, so you don't miss a thing."],
       mascleta: ["MASCLETÀ", "2 pm at City Hall Square. Gunpowder you can feel in your chest."],
@@ -163,7 +163,7 @@ const T = {
     actos: {mascleta: "Mascletà at City Hall Square", planta: "Plantà: the fallas go up", ofrenda: "Flower Offering", finOfrenda: "End of the Offering", nit: "Nit del Foc fireworks", castillo: "Fireworks display", cabalgata: "Fire Parade", crema: "Cremà: the fallas burn"}
   },
   de: {
-    lema: "Fallas 2027 · 15.-19. März · Valencia",
+    lema: "Fallas 2027 · 15.-19. März · Valencia", credito: "Cremà-Bild mit KI erstellt",
     escenas: {
       bienvenida: ["WILLKOMMEN ZU DEN FALLAS", "Valencias Fest des Feuers. Wir sagen dir stündlich, welche Straßen gesperrt sind, damit du nichts verpasst."],
       mascleta: ["MASCLETÀ", "14 Uhr auf dem Rathausplatz. Schwarzpulver, das man in der Brust spürt."],
@@ -216,7 +216,7 @@ const T = {
     actos: {mascleta: "Mascletà auf dem Rathausplatz", planta: "Plantà: Aufbau der Fallas", ofrenda: "Blumenopfer", finOfrenda: "Ende des Blumenopfers", nit: "Nit del Foc (Feuerwerk)", castillo: "Feuerwerk", cabalgata: "Feuerumzug", crema: "Cremà: die Fallas brennen"}
   },
   fr: {
-    lema: "Fallas 2027 · 15-19 mars · Valence",
+    lema: "Fallas 2027 · 15-19 mars · Valence", credito: "Image de la Cremà générée par IA",
     escenas: {
       bienvenida: ["BIENVENUE AUX FALLAS", "La fête du feu de Valence. On vous dit quelles rues seront fermées, heure par heure, pour ne rien manquer."],
       mascleta: ["MASCLETÀ", "14 h sur la place de l'Hôtel de Ville. De la poudre qui se sent dans la poitrine."],

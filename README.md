@@ -2,7 +2,9 @@
 
 > ¿Qué pasa con el tráfico de Valencia durante las Fallas? FallesFlow lo analiza y lo predice con machine learning usando datos abiertos reales del Ayuntamiento de València.
 
-**Estado:** 🚧 Fase 3 · Predicción de cortes para Fallas 2027 lista · Lanzamiento previsto: **28 de febrero de 2027**
+**Estado:** 🚧 Fase 3 · Predicción de cortes para Fallas 2027 lista
+
+**🌐 Web:** https://aromerorausell-sys.github.io/fallesflow/: mapa con calles cortadas hora a hora y rutas a pie para ver fallas. · Lanzamiento previsto: **28 de febrero de 2027**
 
 ![Validación semana grande 2023](resultados/validacion_semana_grande_2023.png)
 
@@ -104,6 +106,7 @@ La **v2** (con meteorología y variables de distancia al acto en curso) no mejor
 | [valencia-urban-mobility](https://huggingface.co/datasets/femartip/valencia-urban-mobility) | Espiras de tráfico cada 15 min (2023-2024) | CC-BY 4.0 (Ajuntament de València) |
 | Mismo dataset, `gva_air_quality` | Temperatura, lluvia y viento por horas | CC-BY (Generalitat Valenciana) |
 | `data/fallas_calendar.csv` | Calendario de actos de Fallas (elaboración propia) | — |
+| Geoportal València, capa *Falles* | Ubicación y sección de las 345 fallas de 2026 (sin datos personales) | CC-BY 4.0 (Ajuntament de València) |
 
 *Fuente de datos de movilidad: Ajuntament de València, portal de datos abiertos, CC-BY 4.0.*
 
@@ -138,6 +141,7 @@ fallesflow/
 │   ├── resumen_2027.py        # resumen por día y zona + gráficas
 │   ├── nombres.py             # arregla nombres de calle mal codificados
 │   └── make_calendar.py       # genera el calendario
+├── docs/                      # web (GitHub Pages): index.html + data/
 ├── resultados/                # gráficas y métricas
 └── docs/HALLAZGOS.md          # calidad de los datos y decisiones
 ```

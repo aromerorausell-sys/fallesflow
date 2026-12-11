@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FallesFlow 2027 · Calles cortadas y rutas para ver fallas</title>
+<meta name="description" content="Predicción con machine learning de las calles cortadas en la semana grande de Fallas 2027 (15-19 de marzo) y rutas a pie para ver fallas evitando las zonas con más presión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{
+  --tinta:#1B2A41; --tinta-suave:#4A5A73; --papel:#F6F7F9; --linea:#DCE1E8;
+  --polvora:#E8431C; --taronja:#F2A900; --taronja-claro:#F7D27A; --azulejo:#1D5FA8; --huerta:#2E8B6A;
+  --panel:380px; --mecha:118px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--papel);color:var(--tinta);
+  font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--azulejo);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:var(--panel) 1fr;grid-template-rows:1fr var(--mecha);height:100dvh}
+#mapa{grid-column:2;grid-row:1;z-index:1}
+
+/* panel */
+.panel{grid-column:1;grid-row:1 / span 2;background:#fff;border-right:1px solid var(--linea);
+  display:flex;flex-direction:column;min-height:0;z-index:2}
+.marca{padding:20px 22px 14px}
+.marca h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.marca h1 span{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--tinta-suave);margin-top:6px;font-family:"Atkinson Hyperlegible",sans-serif;line-height:1.4}
+.momento{margin:0 22px 14px;padding:14px 16px;border-radius:14px;background:var(--tinta);color:#fff}
+.momento .cuando{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;font-weight:700}
+.momento .acto{color:#FFD9CC;font-size:15px}
+.momento .cifra{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.momento .cifra b{font-family:"Bricolage Grotesque",sans-serif;font-size:40px;line-height:1;color:#FF8A66}
+
+.pestanas{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--linea)}
+.pestanas button{border:0;background:none;padding:10px 10px 12px;cursor:pointer;color:var(--tinta-suave);border-bottom:3px solid transparent;margin-bottom:-1px}
+.pestanas button[aria-selected="true"]{color:var(--tinta);font-weight:700;border-bottom-color:var(--polvora)}
+.vista{flex:1;overflow:auto;padding:16px 22px 24px}
+.vista[hidden]{display:none}
+.vista p{margin:0 0 12px}
+.nota{font-size:14px;color:var(--tinta-suave)}
+
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea);cursor:pointer}
+.lista li:hover .calle{text-decoration:underline}
+.pct{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;text-align:right}
+.pct.alto{color:var(--polvora)} .pct.medio{color:#B57E00}
+.calle{font-size:15px}
+.calle small{display:block;color:var(--tinta-suave);font-size:13px}
+
+.zona{display:grid;grid-template-columns:1fr 46px;gap:4px 10px;align-items:center;margin-bottom:12px}
+.zona .nombre{font-size:15px}
+.zona .barra{grid-column:1 / span 2;height:8px;border-radius:4px;background:var(--linea);overflow:hidden}
+.zona .barra i{display:block;height:100%;border-radius:4px}
+.consejo{padding:12px 14px;border-left:4px solid var(--huerta);background:#EEF6F2;border-radius:0 10px 10px 0;margin:0 0 14px;font-size:15px}
+.consejo.aviso{border-left-color:var(--polvora);background:#FDEEE9}
+
+form.ruta label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+form.ruta select,form.ruta input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--linea);border-radius:10px;background:#fff}
+.fila{display:flex;gap:10px}.fila>*{flex:1}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:700}
+.btn.primario{background:var(--azulejo);color:#fff;width:100%;margin-top:16px}
+.btn.secundario{background:var(--papel);border:1px solid var(--linea)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.salida{font-size:14px;margin-top:6px;color:var(--tinta-suave)}
+.itinerario{list-style:none;margin:16px 0 0;padding:0;counter-reset:p}
+.itinerario li{position:relative;padding:0 0 14px 38px;counter-increment:p}
+.itinerario li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--azulejo);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.itinerario li:not(:last-child)::after{content:"";position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:var(--linea)}
+.itinerario b{display:block}
+.itinerario span{font-size:14px;color:var(--tinta-suave)}
+.resumen-ruta{margin-top:12px;padding:12px 14px;background:var(--papel);border-radius:10px;font-size:15px}
+
+/* mecha: línea de tiempo */
+.mecha{grid-column:2;grid-row:2;background:#fff;border-top:1px solid var(--linea);padding:10px 18px 12px;position:relative;z-index:2}
+.dias{display:grid;grid-template-columns:repeat(5,1fr);font-size:13px;color:var(--tinta-suave);margin-bottom:4px}
+.dias button{border:0;background:none;text-align:left;padding:2px 4px;cursor:pointer;border-radius:6px}
+.dias button:hover{background:var(--papel)}
+.dias b{color:var(--tinta);font-family:"Bricolage Grotesque",sans-serif}
+.pista{position:relative;height:60px}
+#barras{display:flex;align-items:flex-end;gap:1px;height:60px}
+#barras i{flex:1;border-radius:2px 2px 0 0;background:var(--taronja-claro)}
+#barras i.on{background:var(--polvora)}
+#barras i.dia{box-shadow:-1px 0 0 0 var(--tinta-suave)}
+#hora{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.chispa{position:absolute;bottom:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--polvora);box-shadow:0 0 0 4px rgba(232,67,28,.25),0 0 14px 4px rgba(242,169,0,.6);pointer-events:none}
+.mecha .ayuda{font-size:12px;color:var(--tinta-suave);margin-top:4px;display:flex;justify-content:space-between;gap:10px}
+.mecha .ayuda a{color:var(--azulejo)}
+
+/* leyenda del mapa */
+.leyenda{background:#fff;padding:10px 12px;border-radius:12px;box-shadow:0 2px 10px rgba(27,42,65,.15);font-size:13px;line-height:1.7}
+.leyenda i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.leyenda .punto{width:10px;height:10px;border-radius:50%;margin:0 8px 0 6px}
+.leaflet-tooltip{font:13px "Atkinson Hyperlegible",sans-serif}
+.leaflet-popup-content{font:14px/1.45 "Atkinson Hyperlegible",sans-serif;margin:12px 14px}
+.leaflet-popup-content h3{font-size:16px;margin-bottom:4px}
+.pin-salida{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--huerta);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pin-num{width:26px;height:26px;border-radius:50%;background:var(--azulejo);color:#fff;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font-size:13px}
+
+@media (max-width: 860px){
+  :root{--mecha:112px}
+  .app{grid-template-columns:1fr;grid-template-rows:52vh var(--mecha) auto;height:auto;min-height:100dvh}
+  #mapa{grid-column:1;grid-row:1;height:52vh}
+  .mecha{grid-column:1;grid-row:2;padding:8px 10px}
+  .panel{grid-column:1;grid-row:3;border-right:0;border-top:1px solid var(--linea)}
+  .vista{overflow:visible}
+  .dias{font-size:11px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel" aria-label="Información de la hora elegida">
+    <div class="marca">
+      <h1>FallesFlow 2027<span>Qué calles estarán cortadas en la semana grande de Fallas, hora a hora, y cómo moverte a pie para ver fallas.</span></h1>
+    </div>
+    <div class="momento" aria-live="polite">
+      <div class="cuando" id="cuando">Jueves 18, 14:00</div>
+      <div class="acto" id="acto">Mascletà en la Plaza del Ayuntamiento</div>
+      <div class="cifra"><b id="ncortes">0</b><span>calles principales cortadas previstas</span></div>
+    </div>
+    <div class="pestanas" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="v-calles" id="t-calles">Calles cortadas</button>
+      <button role="tab" aria-selected="false" aria-controls="v-zonas" id="t-zonas">Zonas</button>
+      <button role="tab" aria-selected="false" aria-controls="v-ruta" id="t-ruta">Ruta de fallas</button>
+    </div>
+
+    <section class="vista" id="v-calles" role="tabpanel" aria-labelledby="t-calles">
+      <div id="consejos"></div>
+      <p class="nota">Calles con más probabilidad de estar cortadas a esta hora. Pulsa una para verla en el mapa.</p>
+      <ul class="lista" id="lista-calles"></ul>
+    </section>
+
+    <section class="vista" id="v-zonas" role="tabpanel" aria-labelledby="t-zonas" hidden>
+      <p class="nota">Presión prevista por zona: porcentaje de sus calles principales que estarán cortadas. Cuanto más alto, más gente a pie y más difícil moverse.</p>
+      <div id="lista-zonas"></div>
+    </section>
+
+    <section class="vista" id="v-ruta" role="tabpanel" aria-labelledby="t-ruta" hidden>
+      <p>Te propongo un recorrido a pie por fallas, empezando a la hora elegida en la línea de tiempo.</p>
+      <form class="ruta" id="form-ruta">
+        <label>Punto de salida</label>
+        <div class="fila">
+          <button type="button" class="btn secundario" id="b-mapa">Marcar en el mapa</button>
+          <button type="button" class="btn secundario" id="b-gps">Mi ubicación</button>
+        </div>
+        <div class="salida" id="salida-txt">Todavía no has elegido punto de salida.</div>
+        <div class="fila">
+          <div>
+            <label for="seccion">Fallas</label>
+            <select id="seccion">
+              <option value="E">Sección Especial</option>
+              <option value="E1" selected>Especial y Primera</option>
+              <option value="ALL">Todas</option>
+            </select>
+          </div>
+          <div>
+            <label for="nfallas">Cuántas</label>
+            <input type="number" id="nfallas" min="2" max="10" value="5">
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="evitar" checked> Evitar las zonas con más presión</label>
+        <button type="submit" class="btn primario" id="b-ruta" disabled>Calcular ruta</button>
+      </form>
+      <div id="resultado-ruta"></div>
+    </section>
+  </aside>
+
+  <div id="mapa" role="application" aria-label="Mapa de Valencia con calles cortadas y fallas"></div>
+
+  <div class="mecha">
+    <div class="dias" id="dias"></div>
+    <div class="pista">
+      <div id="barras" aria-hidden="true"></div>
+      <input type="range" id="hora" min="0" max="119" step="1" value="86" aria-label="Hora de la semana grande">
+      <div class="chispa" id="chispa"></div>
+    </div>
+    <div class="ayuda"><span>Arrastra la mecha o usa las flechas para cambiar la hora. Altura de cada barra = calles cortadas previstas.</span>
+      <a href="https://github.com/aromerorausell-sys/fallesflow" target="_blank" rel="noopener">Cómo funciona</a></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+"use strict";
+const INICIO = new Date(2027, 2, 15, 0, 0);
+const DIAS = ["Lunes 15", "Martes 16", "Miércoles 17", "Jueves 18", "Viernes 19"];
+const DIAS_CORTO = ["Lun 15", "Mar 16", "Mié 17", "Jue 18", "Vie 19"];
+const SECCION = {E: "Especial", FC: "Fuera de concurso"};
+const nombreSeccion = s => SECCION[s] || (s ? `${s[0]}ª ${s.slice(1)}` : "");
+
+function acto(dia, h) { // dia = 15..19
+  const a = [];
+  if (h === 14 || h === 13) a.push("Mascletà en la Plaza del Ayuntamiento");
+  if (dia === 15 && h >= 20) a.push("Plantà de las fallas");
+  if (dia === 16 && h <= 8) a.push("Plantà de las fallas");
+  if ((dia === 17 || dia === 18) && h >= 15) a.push("Ofrenda de flores");
+  if ((dia === 18 || dia === 19) && h <= 1) a.push(dia === 19 ? "Nit del Foc y final de la Ofrenda" : "Final de la Ofrenda");
+  if ([16, 17, 18].includes(dia) && h === 0) a.push("Castillo de fuegos");
+  if (dia === 19 && h === 19) a.push("Cabalgata del Fuego");
+  if (dia === 19 && h >= 20) a.push("Cremà");
+  return a.length ? a.join(" · ") : "Sin acto central a esta hora";
+}
+function etiqueta(i) {
+  const d = Math.floor(i / 24), h = i % 24;
+  return {dia: 15 + d, h, texto: `${DIAS[d]}, ${String(h).padStart(2, "0")}:00`};
+}
+function dist(a, b) { // metros, [lat,lon]
+  const R = 6371000, r = Math.PI / 180;
+  const dp = (b[0] - a[0]) * r, dl = (b[1] - a[1]) * r;
+  const x = Math.sin(dp / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dl / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+function color(p) {
+  if (p >= 70) return {c: "#E8431C", w: 6, o: .95};
+  if (p >= 40) return {c: "#F2A900", w: 5, o: .9};
+  if (p >= 15) return {c: "#F7D27A", w: 3, o: .85};
+  return {c: "#8D99AB", w: 2, o: .35};
+}
+
+let TRAMOS, PRED, FALLAS, capaTramos, capaFallas, capaRuta, marcaSalida, salida = null, eligiendoSalida = false;
+let hora = 86;
+const mapa = L.map("mapa", {zoomControl: true, preferCanvas: true}).setView([39.4699, -0.3763], 14);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  maxZoom: 19, subdomains: "abcd",
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Datos: Ajuntament de València (CC-BY 4.0)'
+}).addTo(mapa);
+
+const leyenda = L.control({position: "bottomright"});
+leyenda.onAdd = () => {
+  const d = L.DomUtil.create("div", "leyenda");
+  d.innerHTML = `<div><i style="background:#E8431C"></i>Cortada casi seguro (70 %+)</div>
+    <div><i style="background:#F2A900"></i>Probable (40-69 %)</div>
+    <div><i style="background:#F7D27A"></i>Posible (15-39 %)</div>
+    <div><i style="background:#8D99AB;opacity:.6"></i>Abierta</div>
+    <div><span class="punto" style="display:inline-block;background:#1B2A41"></span>Falla Especial</div>
+    <div><span class="punto" style="display:inline-block;background:#fff;border:2px solid #1B2A41;width:8px;height:8px"></span>Otras fallas</div>`;
+  return d;
+};
+leyenda.addTo(mapa);
+
+Promise.all(["data/tramos.geojson", "data/prediccion_2027.json", "data/fallas.geojson"].map(u => fetch(u).then(r => {
+  if (!r.ok) throw new Error(u); return r.json();
+}))).then(([t, p, f]) => {
+  TRAMOS = t; PRED = p; FALLAS = f;
+  // punto medio de cada tramo (para presión cerca de cada falla)
+  TRAMOS.features.forEach(ft => {
+    const c = ft.geometry.coordinates, m = c[Math.floor(c.length / 2)];
+    ft.properties.medio = [m[1], m[0]];
+  });
+  iniciar();
+}).catch(e => {
+  document.getElementById("lista-calles").innerHTML = `<li>No se han podido cargar los datos (${e.message}). Recarga la página.</li>`;
+});
+
+function prob(id, i) { const a = PRED.prob[id]; return a ? a[i] : 0; }
+
+function iniciar() {
+  capaTramos = L.geoJSON(TRAMOS, {
+    style: f => { const s = color(prob(f.properties.id, hora)); return {color: s.c, weight: s.w, opacity: s.o, lineCap: "round"}; },
+    onEachFeature: (f, l) => l.bindTooltip(() => `<b>${f.properties.nombre}</b><br>${prob(f.properties.id, hora)} % de probabilidad de corte`, {sticky: true})
+  }).addTo(mapa);
+
+  capaFallas = L.geoJSON(FALLAS, {
+    pointToLayer: (f, ll) => {
+      const esp = f.properties.seccion === "E";
+      return L.circleMarker(ll, {radius: esp ? 7 : 4.5, color: "#1B2A41", weight: 2, fillColor: esp ? "#1B2A41" : "#fff", fillOpacity: 1});
+    },
+    onEachFeature: (f, l) => {
+      const p = f.properties;
+      l.bindPopup(`<h3>${p.nombre}</h3>Sección ${nombreSeccion(p.seccion)}${p.lema ? `<br>Lema 2026: «${p.lema}»` : ""}${p.artista ? `<br>Artista: ${p.artista}` : ""}`);
+    }
+  }).addTo(mapa);
+
+  // mecha
+  const totales = [];
+  for (let i = 0; i < PRED.horas; i++) {
+    let s = 0; for (const id in PRED.prob) s += PRED.prob[id][i];
+    totales.push(s / 100);
+  }
+  const max = Math.max(...totales);
+  document.getElementById("barras").innerHTML = totales.map((v, i) =>
+    `<i style="height:${Math.max(3, v / max * 100)}%" class="${i % 24 === 0 && i ? "dia" : ""}" data-i="${i}"></i>`).join("");
+  window.TOTALES = totales;
+  document.getElementById("dias").innerHTML = DIAS_CORTO.map((d, k) => {
+    const acto = ["Plantà", "", "Ofrenda", "Nit del Foc", "Cremà"][k];
+    return `<button type="button" data-i="${k * 24 + 14}"><b>${d}</b>${acto ? " · " + acto : ""}</button>`;
+  }).join("");
+  document.querySelectorAll("#dias button").forEach(b => b.addEventListener("click", () => fijarHora(+b.dataset.i)));
+  const rango = document.getElementById("hora");
+  rango.addEventListener("input", () => fijarHora(+rango.value));
+
+  // pestañas
+  document.querySelectorAll(".pestanas button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".pestanas button").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll(".vista").forEach(v => v.hidden = v.id !== b.getAttribute("aria-controls"));
+  }));
+
+  // ruta
+  document.getElementById("b-mapa").addEventListener("click", () => {
+    eligiendoSalida = true; mapa.getContainer().style.cursor = "crosshair";
+    document.getElementById("salida-txt").textContent = "Pulsa en el mapa el punto desde donde sales.";
+  });
+  mapa.on("click", e => { if (eligiendoSalida) { ponerSalida([e.latlng.lat, e.latlng.lng], "Punto marcado en el mapa"); } });
+  document.getElementById("b-gps").addEventListener("click", () => {
+    if (!navigator.geolocation) return (document.getElementById("salida-txt").textContent = "Tu navegador no permite usar la ubicación. Marca el punto en el mapa.");
+    navigator.geolocation.getCurrentPosition(
+      p => ponerSalida([p.coords.latitude, p.coords.longitude], "Tu ubicación"),
+      () => document.getElementById("salida-txt").textContent = "No se ha podido obtener tu ubicación. Marca el punto en el mapa.");
+  });
+  document.getElementById("form-ruta").addEventListener("submit", e => { e.preventDefault(); calcularRuta(); });
+
+  fijarHora(hora);
+}
+
+function ponerSalida(ll, texto) {
+  eligiendoSalida = false; mapa.getContainer().style.cursor = "";
+  salida = ll;
+  if (marcaSalida) mapa.removeLayer(marcaSalida);
+  marcaSalida = L.marker(ll, {icon: L.divIcon({className: "", html: '<div class="pin-salida"></div>', iconSize: [22, 22], iconAnchor: [11, 22]})}).addTo(mapa);
+  document.getElementById("salida-txt").textContent = `Salida: ${texto}.`;
+  document.getElementById("b-ruta").disabled = false;
+}
+
+function fijarHora(i) {
+  hora = Math.max(0, Math.min(PRED.horas - 1, i));
+  document.getElementById("hora").value = hora;
+  document.getElementById("chispa").style.left = `${(hora + .5) / PRED.horas * 100}%`;
+  document.querySelectorAll("#barras i").forEach((b, k) => b.classList.toggle("on", k === hora));
+  const e = etiqueta(hora);
+  document.getElementById("cuando").textContent = e.texto;
+  document.getElementById("acto").textContent = acto(e.dia, e.h);
+  document.getElementById("ncortes").textContent = Math.round(window.TOTALES[hora]);
+  capaTramos.setStyle(f => { const s = color(prob(f.properties.id, hora)); return {color: s.c, weight: s.w, opacity: s.o}; });
+  pintarCalles(); pintarZonas();
+}
+
+function pintarCalles() {
+  const fs = TRAMOS.features.map(f => ({f, p: prob(f.properties.id, hora)})).filter(x => x.p >= 40)
+    .sort((a, b) => b.p - a.p).slice(0, 25);
+  const ul = document.getElementById("lista-calles");
+  ul.innerHTML = fs.length ? fs.map(({f, p}) => `<li tabindex="0" data-id="${f.properties.id}">
+      <span class="pct ${p >= 70 ? "alto" : "medio"}">${p}%</span>
+      <span class="calle">${f.properties.nombre}<small>${f.properties.zona}${f.properties.habitual >= .3 ? " · también suele estar cortada fuera de Fallas" : ""}</small></span></li>`).join("")
+    : `<li style="cursor:default;grid-template-columns:1fr">A esta hora no se espera ningún corte importante en las calles principales.</li>`;
+  ul.querySelectorAll("li[data-id]").forEach(li => {
+    const ir = () => { const capa = capaTramos.getLayers().find(l => l.feature.properties.id === li.dataset.id); if (capa) { mapa.fitBounds(capa.getBounds(), {maxZoom: 17}); capa.openTooltip(); } };
+    li.addEventListener("click", ir); li.addEventListener("keydown", e => { if (e.key === "Enter") ir(); });
+  });
+}
+
+function presionZonas(i) {
+  const z = {};
+  TRAMOS.features.forEach(f => {
+    const n = f.properties.zona; if (n === "Resto de la ciudad") return;
+    (z[n] = z[n] || []).push(prob(f.properties.id, i));
+  });
+  return Object.entries(z).map(([n, v]) => [n, Math.round(v.reduce((a, b) => a + b, 0) / v.length)]).sort((a, b) => b[1] - a[1]);
+}
+
+function pintarZonas() {
+  const z = presionZonas(hora);
+  document.getElementById("lista-zonas").innerHTML = z.map(([n, v]) => {
+    const c = v >= 60 ? "#E8431C" : v >= 30 ? "#F2A900" : "#2E8B6A";
+    return `<div class="zona"><span class="nombre">${n}</span><span class="pct" style="color:${c}">${v}%</span>
+      <span class="barra"><i style="width:${v}%;background:${c}"></i></span></div>`;
+  }).join("");
+  const altas = z.filter(x => x[1] >= 50).map(x => x[0]);
+  const tranq = z.filter(x => x[1] < 15).map(x => x[0]);
+  const top = TRAMOS.features.map(f => ({n: f.properties.nombre.split(" (")[0], p: prob(f.properties.id, hora)})).filter(x => x.p >= 70);
+  const calles = [...new Set(top.map(x => x.n))].slice(0, 3);
+  let html = "";
+  if (altas.length) html += `<div class="consejo aviso">Evita en coche ${altas.join(" y ")}${calles.length ? `: se prevén cortadas ${calles.join(", ")}` : ""}.</div>`;
+  if (tranq.length) html += `<div class="consejo">Mejor para moverte: ${tranq.slice(0, 2).join(" y ")}, con pocos cortes previstos.</div>`;
+  document.getElementById("consejos").innerHTML = html;
+}
+
+// presión cerca de un punto: máxima probabilidad de corte de las calles a menos de 350 m
+function presion(ll, i) {
+  let m = 0;
+  for (const f of TRAMOS.features) if (dist(ll, f.properties.medio) < 350) m = Math.max(m, prob(f.properties.id, i));
+  return m;
+}
+
+async function calcularRuta() {
+  if (!salida) return;
+  const sec = document.getElementById("seccion").value;
+  const n = Math.max(2, Math.min(10, +document.getElementById("nfallas").value || 5));
+  const evitar = document.getElementById("evitar").checked;
+  const res = document.getElementById("resultado-ruta");
+  let cand = FALLAS.features.filter(f => sec === "ALL" ? true : sec === "E" ? f.properties.seccion === "E" : ["E", "1A", "1B"].includes(f.properties.seccion))
+    .map(f => ({f, ll: [f.geometry.coordinates[1], f.geometry.coordinates[0]]}))
+    .filter(c => dist(salida, c.ll) < 4000);
+  if (cand.length < n) {
+    res.innerHTML = `<p class="consejo aviso">Solo hay ${cand.length} fallas de esa selección a menos de 4 km. Elige "Todas" o una salida más céntrica.</p>`;
+    if (!cand.length) return;
+  }
+  // voraz: siguiente falla = la de menor coste (distancia a pie x penalización por presión a la hora de llegada)
+  const VEL = 75, PARADA = 12; // m/min a pie, minutos en cada falla
+  let pos = salida, t = 0, ruta = [];
+  while (ruta.length < Math.min(n, cand.length)) {
+    let mejor = null;
+    for (const c of cand) {
+      if (ruta.includes(c)) continue;
+      const d = dist(pos, c.ll) * 1.3, llegada = t + d / VEL;
+      const ih = Math.min(PRED.horas - 1, hora + Math.floor(llegada / 60));
+      const pr = presion(c.ll, ih);
+      const coste = d * (1 + (evitar ? 2.5 : 0) * pr / 100);
+      if (!mejor || coste < mejor.coste) mejor = {c, coste, d, llegada, pr};
+    }
+    mejor.c.llegada = mejor.llegada; mejor.c.pr = mejor.pr; mejor.c.d = mejor.d;
+    ruta.push(mejor.c); pos = mejor.c.ll; t = mejor.llegada + PARADA;
+  }
+  if (capaRuta) mapa.removeLayer(capaRuta);
+  capaRuta = L.layerGroup().addTo(mapa);
+  const puntos = [salida, ...ruta.map(r => r.ll)];
+  let linea = null, metros = ruta.reduce((a, r) => a + r.d, 0), aviso = "";
+  try { // camino a pie por calles (servidor público de rutas de OpenStreetMap)
+    const coords = puntos.map(p => `${p[1].toFixed(5)},${p[0].toFixed(5)}`).join(";");
+    const r = await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${coords}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    if (j.code === "Ok") { linea = j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]); metros = j.routes[0].distance; }
+  } catch (e) { /* sin conexión al servidor de rutas: se dibuja en línea recta */ }
+  if (!linea) { linea = puntos; aviso = `<p class="nota">No se ha podido calcular el camino calle por calle; se muestra el orden en línea recta.</p>`; }
+  L.polyline(linea, {color: "#1D5FA8", weight: 5, opacity: .9, dashArray: aviso ? "8 8" : null}).addTo(capaRuta);
+  ruta.forEach((r, k) => L.marker(r.ll, {icon: L.divIcon({className: "", html: `<div class="pin-num">${k + 1}</div>`, iconSize: [26, 26], iconAnchor: [13, 13]})})
+    .bindPopup(`<h3>${r.f.properties.nombre}</h3>Sección ${nombreSeccion(r.f.properties.seccion)}`).addTo(capaRuta));
+  mapa.fitBounds(L.latLngBounds(linea).pad(.15));
+  const t0 = new Date(INICIO.getTime() + hora * 3600e3);
+  const hh = m => { const d = new Date(t0.getTime() + m * 60e3); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+  const totalMin = Math.round(metros / VEL + PARADA * ruta.length);
+  res.innerHTML = `<div class="resumen-ruta"><b>${(metros / 1000).toFixed(1)} km a pie</b> · unas ${Math.floor(totalMin / 60)} h ${totalMin % 60} min con ${PARADA} min en cada falla</div>
+    <ol class="itinerario">${ruta.map(r => `<li><b>${r.f.properties.nombre}</b><span>Llegada sobre las ${hh(r.llegada)} · Sección ${nombreSeccion(r.f.properties.seccion)} · ${r.pr >= 60 ? "zona con mucha presión" : r.pr >= 30 ? "presión media" : "zona tranquila"}</span></li>`).join("")}</ol>${aviso}
+    <p class="nota">La presión se estima con las calles principales cortadas cerca de cada falla. Las calles interiores no tienen datos.</p>`;
+}
+</script>
+</body>
+</html>

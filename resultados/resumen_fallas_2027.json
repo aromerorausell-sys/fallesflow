@@ -1,0 +1,145 @@
+{
+ "aviso": "Predicción de tramos cortados (estado del tráfico del Ajuntament). Se usa como indicador indirecto de concentración de gente a pie; no hay datos directos de personas.",
+ "por_dia": {
+  "Lun 15 · Plantà": {
+   "calles_cortadas_esperadas_pico": 23,
+   "hora_pico": "14:00",
+   "calles_cortadas_media_10_23h": 9,
+   "calles_mas_probables_en_el_pico": [
+    "Islas Canarias (De Eduardo Boscá A Alameda) (96%)",
+    "Francia (De Puente Del Reino A Tomás De Montañana) (76%)",
+    "Roger De Lauria (66%)",
+    "Colón (64%)",
+    "Poeta Querol (66%)",
+    "Plaza Alfonso El Magnánimo - Palacio De Justicia (63%)",
+    "Pl. San Agustín (66%)",
+    "Periodista Azzati (66%)",
+    "Marqués De Sotelo (De Ayuntamiento A Xàtiva) (66%)",
+    "San Vicente (De San Agustin A Mªcristina) (66%)"
+   ],
+   "indice_concentracion_por_zona_10_23h": {
+    "Plaza del Ayuntamiento": 19.0,
+    "Russafa": 11.0,
+    "Alameda / Monteolivete": 9.0,
+    "Ciutat Vella / Pl. de la Virgen": 3.0,
+    "Campanar / Pérez Galdós": 0.0,
+    "Eixample / Gran Vía": 0.0,
+    "Extramurs / Abastos": 0.0,
+    "Pla del Real / Blasco Ibáñez": 0.0,
+    "Resto de la ciudad": 0.0
+   }
+  },
+  "Mar 16": {
+   "calles_cortadas_esperadas_pico": 24,
+   "hora_pico": "14:00",
+   "calles_cortadas_media_10_23h": 9,
+   "calles_mas_probables_en_el_pico": [
+    "Islas Canarias (De Eduardo Boscá A Alameda) (84%)",
+    "Colón (66%)",
+    "Roger De Lauria (67%)",
+    "Poeta Querol (66%)",
+    "Pl. San Agustín (67%)",
+    "Marqués De Sotelo (De Ayuntamiento A Xàtiva) (67%)",
+    "Marqués De Sotelo (De Xàtiva A Ayuntamiento) (67%)",
+    "Plaza Alfonso El Magnánimo - Palacio De Justicia (63%)",
+    "San Vicente (De San Agustin A Mªcristina) (67%)",
+    "Periodista Azzati (67%)"
+   ],
+   "indice_concentracion_por_zona_10_23h": {
+    "Plaza del Ayuntamiento": 19.0,
+    "Russafa": 11.0,
+    "Alameda / Monteolivete": 8.0,
+    "Ciutat Vella / Pl. de la Virgen": 3.0,
+    "Eixample / Gran Vía": 1.0,
+    "Campanar / Pérez Galdós": 0.0,
+    "Extramurs / Abastos": 0.0,
+    "Pla del Real / Blasco Ibáñez": 0.0,
+    "Resto de la ciudad": 0.0
+   }
+  },
+  "Mié 17 · Ofrenda": {
+   "calles_cortadas_esperadas_pico": 42,
+   "hora_pico": "23:00",
+   "calles_cortadas_media_10_23h": 31,
+   "calles_mas_probables_en_el_pico": [
+    "Plaza De Tetuán (99%)",
+    "Conde Trénor - Pintor López (99%)",
+    "General Palanca (99%)",
+    "Blanquerías (Desde Salida Del Paso Inferior A Torres De Serranos) (97%)",
+    "Puente Del Real Hacia Plaza Tetuán (98%)",
+    "Plaza Alfonso El Magnánimo - Palacio De Justicia (99%)",
+    "Pintor Sorolla (99%)",
+    "Guillem De Castro (94%)",
+    "Poeta Querol (100%)",
+    "Roger De Lauria (98%)"
+   ],
+   "indice_concentracion_por_zona_10_23h": {
+    "Plaza del Ayuntamiento": 80.0,
+    "Ciutat Vella / Pl. de la Virgen": 33.0,
+    "Russafa": 16.0,
+    "Alameda / Monteolivete": 10.0,
+    "Eixample / Gran Vía": 10.0,
+    "Extramurs / Abastos": 7.0,
+    "Campanar / Pérez Galdós": 3.0,
+    "Pla del Real / Blasco Ibáñez": 1.0,
+    "Resto de la ciudad": 0.0
+   }
+  },
+  "Jue 18 · Ofrenda + Nit del Foc": {
+   "calles_cortadas_esperadas_pico": 49,
+   "hora_pico": "23:00",
+   "calles_cortadas_media_10_23h": 39,
+   "calles_mas_probables_en_el_pico": [
+    "Plaza De Tetuán (100%)",
+    "Conde Trénor - Pintor López (99%)",
+    "Blanquerías (Desde Salida Del Paso Inferior A Torres De Serranos) (99%)",
+    "Guillem De Castro (98%)",
+    "General Palanca (100%)",
+    "Quevedo (Des D'Av. De L'Oest Fins A Guillem De Castro) (96%)",
+    "Plaza Alfonso El Magnánimo - Palacio De Justicia (100%)",
+    "Puente Del Real Hacia Plaza Tetuán (98%)",
+    "Paso Inferior Blanquerías (96%)",
+    "Russafa (96%)"
+   ],
+   "indice_concentracion_por_zona_10_23h": {
+    "Plaza del Ayuntamiento": 91.0,
+    "Ciutat Vella / Pl. de la Virgen": 40.0,
+    "Russafa": 21.0,
+    "Eixample / Gran Vía": 18.0,
+    "Extramurs / Abastos": 11.0,
+    "Alameda / Monteolivete": 10.0,
+    "Campanar / Pérez Galdós": 6.0,
+    "Pla del Real / Blasco Ibáñez": 1.0,
+    "Resto de la ciudad": 0.0
+   }
+  },
+  "Vie 19 · Cremà": {
+   "calles_cortadas_esperadas_pico": 87,
+   "hora_pico": "01:00",
+   "calles_cortadas_media_10_23h": 47,
+   "calles_mas_probables_en_el_pico": [
+    "Guillem De Castro (98%)",
+    "Paso Inferior Blanquerías (100%)",
+    "Marginal Derecha Por Superficie (De Fdo. Católico A Pte De San José) (99%)",
+    "Conde Trénor - Pintor López (99%)",
+    "Blanquerías (Desde Salida Del Paso Inferior A Torres De Serranos) (99%)",
+    "San Vicente (De Plaza De España A S. Agustin) (98%)",
+    "Paso Inferior Pechina (99%)",
+    "San Jose De Calasanz - Pintor Benedito (99%)",
+    "Russafa (98%)",
+    "Paseo Pechina (De Pérez Galdós A Puente De Las Glorias Valencianas) (99%)"
+   ],
+   "indice_concentracion_por_zona_10_23h": {
+    "Plaza del Ayuntamiento": 95.0,
+    "Ciutat Vella / Pl. de la Virgen": 44.0,
+    "Eixample / Gran Vía": 34.0,
+    "Russafa": 28.0,
+    "Extramurs / Abastos": 13.0,
+    "Alameda / Monteolivete": 12.0,
+    "Campanar / Pérez Galdós": 10.0,
+    "Pla del Real / Blasco Ibáñez": 1.0,
+    "Resto de la ciudad": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "test": "semana grande 2024 (15-17 mar), modelo entrenado solo con 2023",
+ "filas_test": 19084,
+ "tasa_real_de_cortes": 0.055,
+ "modelo": {
+  "precision": 0.478,
+  "recall": 0.688,
+  "f1": 0.564,
+  "auc": 0.941
+ },
+ "base_dia_normal": {
+  "precision": 1.0,
+  "recall": 0.098,
+  "f1": 0.179
+ },
+ "base_mismo_dia_2023": {
+  "precision": 0.743,
+  "recall": 0.251,
+  "f1": 0.375,
+  "cobertura": 0.54
+ }
+}

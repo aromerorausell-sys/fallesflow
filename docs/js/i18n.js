@@ -280,3 +280,75 @@ function idiomaInicial() {
 let LANG = idiomaInicial();
 const t = () => T[LANG];
 function guardarIdioma(l) { LANG = l; try { localStorage.setItem("ff-idioma", l); } catch (e) { /* sin almacenamiento */ } }
+
+// sección "Cómo funciona"
+Object.assign(T.es, {
+  cfTitulo: "Cómo funciona",
+  cfLead: "No es una estimación a ojo. Es un modelo de machine learning entrenado con datos reales de tráfico de València durante las Fallas de 2023 y 2024.",
+  cfC1: "AUC del modelo: distingue casi siempre una calle cortada de una abierta, probado en días que no había visto.",
+  cfC2: "calles de error medio por hora al estimar cuántas habrá cortadas.",
+  cfC3: "tramos de calle vigilados por los sensores del Ajuntament, con 1.210 espiras de tráfico.",
+  cfP1t: "Datos reales", cfP1: "Estado de cada tramo (fluido, denso, cortado) y aforo de las espiras durante las Fallas de 2023 y 2024. Datos abiertos del Ajuntament de València.",
+  cfP2t: "Modelo", cfP2: "Gradient boosting que aprende cuándo se corta cada calle según el día, la hora, los actos (mascletà, ofrenda, cremà) y su comportamiento normal.",
+  cfP3t: "Validación", cfP3: "Se entrena dejando fuera un día entero y se prueba con él. Entrenado solo con 2023, predijo 2024 con un AUC de 0,965.",
+  cfP4t: "Predicción 2027", cfP4: "Se aplica al calendario de Fallas 2027 y se calibra para que un 70 % de probabilidad signifique de verdad un 70 %.",
+  cfLimT: "Límites:", cfLim: "solo cubre la red principal en unos 4,4 km alrededor de la Plaza del Ayuntamiento, no las calles interiores de Ciutat Vella o Russafa. Los horarios de 2027 son aproximados hasta que salga el programa oficial.",
+  cfAutor: "Hecho por Alejandro Romero, estudiante de Ingeniería en Inteligencia Artificial en la UPV.",
+  cfGit: "Ver el código en GitHub"
+});
+Object.assign(T.va, {
+  cfTitulo: "Com funciona",
+  cfLead: "No és una estimació a ull. És un model de machine learning entrenat amb dades reals de trànsit de València durant les Falles de 2023 i 2024.",
+  cfC1: "AUC del model: distingix quasi sempre un carrer tallat d'un obert, provat en dies que no havia vist.",
+  cfC2: "carrers d'error mitjà per hora en estimar quants n'hi haurà de tallats.",
+  cfC3: "trams de carrer vigilats pels sensors de l'Ajuntament, amb 1.210 espires de trànsit.",
+  cfP1t: "Dades reals", cfP1: "Estat de cada tram (fluid, dens, tallat) i aforament de les espires durant les Falles de 2023 i 2024. Dades obertes de l'Ajuntament de València.",
+  cfP2t: "Model", cfP2: "Gradient boosting que aprén quan es talla cada carrer segons el dia, l'hora, els actes (mascletà, ofrena, cremà) i el seu comportament normal.",
+  cfP3t: "Validació", cfP3: "S'entrena deixant fora un dia sencer i es prova amb ell. Entrenat només amb 2023, va predir 2024 amb un AUC de 0,965.",
+  cfP4t: "Predicció 2027", cfP4: "S'aplica al calendari de Falles 2027 i es calibra perquè un 70 % de probabilitat signifique de veritat un 70 %.",
+  cfLimT: "Límits:", cfLim: "només cobrix la xarxa principal en uns 4,4 km al voltant de la Plaça de l'Ajuntament, no els carrers interiors de Ciutat Vella o Russafa. Els horaris de 2027 són aproximats fins que isca el programa oficial.",
+  cfAutor: "Fet per Alejandro Romero, estudiant d'Enginyeria en Intel·ligència Artificial a la UPV.",
+  cfGit: "Vore el codi a GitHub"
+});
+Object.assign(T.en, {
+  cfTitulo: "How it works",
+  cfLead: "This isn't guesswork. It's a machine learning model trained on real Valencia traffic data from Las Fallas 2023 and 2024.",
+  cfC1: "Model AUC: it almost always tells a closed street from an open one, tested on days it had never seen.",
+  cfC2: "streets of average error per hour when estimating how many will be closed.",
+  cfC3: "street segments monitored by City Council sensors, with 1,210 traffic loop detectors.",
+  cfP1t: "Real data", cfP1: "Status of every segment (flowing, heavy, closed) and loop-detector counts during Las Fallas 2023 and 2024. Valencia City Council open data.",
+  cfP2t: "Model", cfP2: "Gradient boosting that learns when each street closes based on the day, the time, the events (mascletà, offering, cremà) and its normal behaviour.",
+  cfP3t: "Validation", cfP3: "Trained leaving a whole day out, then tested on it. Trained on 2023 alone, it predicted 2024 with an AUC of 0.965.",
+  cfP4t: "2027 forecast", cfP4: "Applied to the Fallas 2027 calendar and calibrated so that a 70% probability really means 70%.",
+  cfLimT: "Limits:", cfLim: "it only covers the main road network within about 4.4 km of the City Hall Square, not the inner streets of Ciutat Vella or Russafa. 2027 times are approximate until the official programme is out.",
+  cfAutor: "Made by Alejandro Romero, Artificial Intelligence Engineering student at UPV (Valencia).",
+  cfGit: "View the code on GitHub"
+});
+Object.assign(T.de, {
+  cfTitulo: "So funktioniert es",
+  cfLead: "Keine Schätzung nach Gefühl: ein Machine-Learning-Modell, trainiert mit echten Verkehrsdaten aus Valencia während der Fallas 2023 und 2024.",
+  cfC1: "AUC des Modells: Es unterscheidet fast immer eine gesperrte von einer offenen Straße, getestet an Tagen, die es nie gesehen hatte.",
+  cfC2: "Straßen durchschnittlicher Fehler pro Stunde bei der Schätzung, wie viele gesperrt sein werden.",
+  cfC3: "Straßenabschnitte, überwacht von Sensoren der Stadt, mit 1.210 Verkehrszählschleifen.",
+  cfP1t: "Echte Daten", cfP1: "Zustand jedes Abschnitts (frei, dicht, gesperrt) und Zählschleifen-Daten während der Fallas 2023 und 2024. Offene Daten der Stadt Valencia.",
+  cfP2t: "Modell", cfP2: "Gradient Boosting, das lernt, wann jede Straße gesperrt wird – nach Tag, Uhrzeit, Ereignissen (Mascletà, Blumenopfer, Cremà) und ihrem normalen Verhalten.",
+  cfP3t: "Validierung", cfP3: "Trainiert ohne einen ganzen Tag und dann damit getestet. Nur mit 2023 trainiert, sagte es 2024 mit einer AUC von 0,965 voraus.",
+  cfP4t: "Vorhersage 2027", cfP4: "Angewendet auf den Fallas-Kalender 2027 und so kalibriert, dass 70 % Wahrscheinlichkeit wirklich 70 % bedeuten.",
+  cfLimT: "Grenzen:", cfLim: "Nur das Hauptstraßennetz im Umkreis von etwa 4,4 km um den Rathausplatz, nicht die engen Gassen von Ciutat Vella oder Russafa. Die Uhrzeiten 2027 sind ungefähr, bis das offizielle Programm erscheint.",
+  cfAutor: "Erstellt von Alejandro Romero, Student der KI-Ingenieurwissenschaften an der UPV (Valencia).",
+  cfGit: "Code auf GitHub ansehen"
+});
+Object.assign(T.fr, {
+  cfTitulo: "Comment ça marche",
+  cfLead: "Ce n'est pas une estimation au hasard : c'est un modèle de machine learning entraîné sur de vraies données de trafic de Valence pendant les Fallas 2023 et 2024.",
+  cfC1: "AUC du modèle : il distingue presque toujours une rue fermée d'une rue ouverte, testé sur des jours qu'il n'avait jamais vus.",
+  cfC2: "rues d'erreur moyenne par heure pour estimer combien seront fermées.",
+  cfC3: "tronçons de rue surveillés par les capteurs de la ville, avec 1 210 boucles de comptage.",
+  cfP1t: "Données réelles", cfP1: "État de chaque tronçon (fluide, dense, fermé) et comptages des boucles pendant les Fallas 2023 et 2024. Données ouvertes de la ville de Valence.",
+  cfP2t: "Modèle", cfP2: "Gradient boosting qui apprend quand chaque rue ferme selon le jour, l'heure, les événements (mascletà, offrande, cremà) et son comportement habituel.",
+  cfP3t: "Validation", cfP3: "Entraîné en laissant de côté une journée entière, puis testé dessus. Entraîné sur 2023 seulement, il a prédit 2024 avec une AUC de 0,965.",
+  cfP4t: "Prévision 2027", cfP4: "Appliqué au calendrier des Fallas 2027 et calibré pour qu'une probabilité de 70 % signifie vraiment 70 %.",
+  cfLimT: "Limites :", cfLim: "seul le réseau principal dans un rayon d'environ 4,4 km autour de la place de l'Hôtel de Ville est couvert, pas les ruelles de Ciutat Vella ou Russafa. Les horaires 2027 sont approximatifs jusqu'à la sortie du programme officiel.",
+  cfAutor: "Réalisé par Alejandro Romero, étudiant en ingénierie de l'intelligence artificielle à l'UPV (Valence).",
+  cfGit: "Voir le code sur GitHub"
+});

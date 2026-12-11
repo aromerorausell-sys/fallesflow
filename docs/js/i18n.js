@@ -283,6 +283,7 @@ function guardarIdioma(l) { LANG = l; try { localStorage.setItem("ff-idioma", l)
 
 // sección "Cómo funciona"
 Object.assign(T.es, {
+  cfN1: "0,98",
   cfTitulo: "Cómo funciona",
   cfLead: "No es una estimación a ojo. Es un modelo de machine learning entrenado con datos reales de tráfico de València durante las Fallas de 2023 y 2024.",
   cfC1: "AUC del modelo: distingue casi siempre una calle cortada de una abierta, probado en días que no había visto.",
@@ -297,6 +298,7 @@ Object.assign(T.es, {
   cfGit: "Ver el código en GitHub"
 });
 Object.assign(T.va, {
+  cfN1: "0,98",
   cfTitulo: "Com funciona",
   cfLead: "No és una estimació a ull. És un model de machine learning entrenat amb dades reals de trànsit de València durant les Falles de 2023 i 2024.",
   cfC1: "AUC del model: distingix quasi sempre un carrer tallat d'un obert, provat en dies que no havia vist.",
@@ -311,6 +313,7 @@ Object.assign(T.va, {
   cfGit: "Vore el codi a GitHub"
 });
 Object.assign(T.en, {
+  cfN1: "0.98",
   cfTitulo: "How it works",
   cfLead: "This isn't guesswork. It's a machine learning model trained on real Valencia traffic data from Las Fallas 2023 and 2024.",
   cfC1: "Model AUC: it almost always tells a closed street from an open one, tested on days it had never seen.",
@@ -325,6 +328,7 @@ Object.assign(T.en, {
   cfGit: "View the code on GitHub"
 });
 Object.assign(T.de, {
+  cfN1: "0,98",
   cfTitulo: "So funktioniert es",
   cfLead: "Keine Schätzung nach Gefühl: ein Machine-Learning-Modell, trainiert mit echten Verkehrsdaten aus Valencia während der Fallas 2023 und 2024.",
   cfC1: "AUC des Modells: Es unterscheidet fast immer eine gesperrte von einer offenen Straße, getestet an Tagen, die es nie gesehen hatte.",
@@ -339,6 +343,7 @@ Object.assign(T.de, {
   cfGit: "Code auf GitHub ansehen"
 });
 Object.assign(T.fr, {
+  cfN1: "0,98",
   cfTitulo: "Comment ça marche",
   cfLead: "Ce n'est pas une estimation au hasard : c'est un modèle de machine learning entraîné sur de vraies données de trafic de Valence pendant les Fallas 2023 et 2024.",
   cfC1: "AUC du modèle : il distingue presque toujours une rue fermée d'une rue ouverte, testé sur des jours qu'il n'avait jamais vus.",

@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/crema.jpg" media="(min-width: 861px)">
+<link rel="preload" as="image" href="img/bienvenida.jpg" media="(min-width: 861px)">
+<link rel="preload" as="image" href="img/bienvenida-movil.jpg" media="(max-width: 860px)">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
 <style>
 :root{
@@ -167,14 +168,25 @@ button,input,select{font:inherit;color:inherit}
 .capa-lejos{z-index:-2;color:var(--c1);opacity:.75;transform:translate3d(calc(var(--mx)*-12px),calc(var(--my)*-6px + var(--s)*-40px),0) scale(calc(1 + var(--s)*.08))}
 .capa-medio{z-index:-1;color:var(--c2);transform:translate3d(calc(var(--mx)*-26px),calc(var(--my)*-10px + var(--s)*-20px),0) scale(calc(1 + var(--s)*.22))}
 .capa-cerca{z-index:2;color:var(--c3);height:62%;right:4%;transform:translate3d(calc(var(--mx)*-48px),calc(var(--my)*-14px),0) scale(calc(1 + var(--s)*.55));transform-origin:70% 100%}
-.foto{position:absolute;inset:0;z-index:-2;background:url(img/crema.jpg) 60% 40%/cover no-repeat;opacity:0;transition:opacity 1.2s ease;transform:scale(calc(1.04 + var(--s)*.12)) translate3d(calc(var(--mx)*-14px),calc(var(--my)*-8px),0)}
-.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,4,2,.82) 0%,rgba(12,4,2,.45) 42%,rgba(12,4,2,0) 70%)}
-.hero[data-escena="crema"] .foto{opacity:1}
-.hero[data-escena="crema"] .capa{opacity:0;transition:opacity 1s ease,color 1.2s ease}
-.capa{transition:opacity 1s ease,color 1.2s ease}
-.credito{position:absolute;z-index:6;left:clamp(20px,5vw,72px);bottom:16px;font-size:11.5px;color:rgba(255,255,255,.7);opacity:0;transition:opacity 1s}
-.hero[data-escena="crema"] .credito{opacity:1}
-@media (max-width: 860px){.foto{background-image:url(img/crema-movil.jpg);background-position:68% 40%}}
+.foto{position:absolute;inset:0;z-index:-2;background:var(--img) var(--pos,60% 40%)/cover no-repeat;opacity:0;transition:opacity 1.2s ease;transform:scale(calc(1.04 + var(--s)*.12)) translate3d(calc(var(--mx)*-14px),calc(var(--my)*-8px),0)}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,4,2,.8) 0%,rgba(12,4,2,.45) 42%,rgba(12,4,2,0) 70%),linear-gradient(0deg,rgba(12,4,2,.45) 0%,rgba(12,4,2,0) 30%)}
+.foto[data-f="bienvenida"]{--img:url(img/bienvenida.jpg);--pos:65% 35%}
+.foto[data-f="mascleta"]{--img:url(img/mascleta.jpg);--pos:60% 40%}
+.foto[data-f="ofrenda"]{--img:url(img/ofrenda.jpg);--pos:70% 40%}
+.foto[data-f="nit"]{--img:url(img/nit.jpg);--pos:55% 40%}
+.foto[data-f="crema"]{--img:url(img/crema.jpg);--pos:60% 40%}
+.hero[data-escena="bienvenida"] .foto[data-f="bienvenida"],.hero[data-escena="mascleta"] .foto[data-f="mascleta"],.hero[data-escena="ofrenda"] .foto[data-f="ofrenda"],.hero[data-escena="nit"] .foto[data-f="nit"],.hero[data-escena="crema"] .foto[data-f="crema"]{opacity:1}
+.capa,.nubes{display:none}
+.credito{position:absolute;z-index:6;left:clamp(20px,5vw,72px);bottom:16px;font-size:11.5px;color:rgba(255,255,255,.7)}
+@media (max-width: 860px){
+  .foto{--pos:50% 40%}
+  .foto[data-f="bienvenida"]{--img:url(img/bienvenida-movil.jpg)}
+  .foto[data-f="mascleta"]{--img:url(img/mascleta-movil.jpg)}
+  .foto[data-f="ofrenda"]{--img:url(img/ofrenda-movil.jpg)}
+  .foto[data-f="nit"]{--img:url(img/nit-movil.jpg)}
+  .foto[data-f="crema"]{--img:url(img/crema-movil.jpg);--pos:68% 40%}
+  .foto::after{background:linear-gradient(0deg,rgba(12,4,2,.85) 0%,rgba(12,4,2,.4) 55%,rgba(12,4,2,.15) 100%)}
+}
 #particulas{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
 .nubes{position:absolute;left:-10%;right:-10%;bottom:-6%;height:42%;z-index:3;pointer-events:none;
   transform:translate3d(calc(var(--mx)*-60px),calc(var(--s)*-60px),0)}
@@ -231,7 +243,11 @@ button,input,select{font:inherit;color:inherit}
 
 <section class="hero" id="hero" data-escena="bienvenida" aria-label="FallesFlow 2027">
   <div class="cielo"></div>
-  <div class="foto" aria-hidden="true"></div>
+  <div class="foto" data-f="bienvenida" aria-hidden="true"></div>
+  <div class="foto" data-f="mascleta" aria-hidden="true"></div>
+  <div class="foto" data-f="ofrenda" aria-hidden="true"></div>
+  <div class="foto" data-f="nit" aria-hidden="true"></div>
+  <div class="foto" data-f="crema" aria-hidden="true"></div>
   <div class="capa capa-lejos"></div>
   <div class="capa capa-medio"></div>
   <canvas id="particulas" aria-hidden="true"></canvas>

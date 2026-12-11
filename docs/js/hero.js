@@ -88,6 +88,7 @@
     document.getElementById("cta-calles").textContent = T_.ctaCalles;
     document.getElementById("cta-ruta").textContent = T_.ctaRuta;
     document.getElementById("bajar-txt").textContent = T_.bajar;
+    document.getElementById("credito").textContent = T_.credito;
     cont.querySelectorAll(".esc").forEach((b, k) => b.setAttribute("aria-label", T_.escenas[ESCENAS[k]][0]));
   }
   function ponerEscena(k) {
@@ -146,9 +147,8 @@
     }
     if (e === "ofrenda" && Math.random() < .9 * k) P.push({t: "petalo", x: rnd(-50, W), y: -20, vx: rnd(.2, .9), vy: rnd(.8, 1.8), r: rnd(4, 8), a: rnd(0, 6.28), va: rnd(-.06, .06), v: 1, c: Math.random() < .55 ? "#E3264B" : "#FFF4F2"});
     if (e === "nit" && Math.random() < .05 * k) P.push({t: "cohete", x: rnd(W * .15, W * .85), y: H, vx: rnd(-.6, .6), vy: rnd(-9.5, -7), v: 1, c: COLS_FUEGO[Math.floor(rnd(0, COLS_FUEGO.length))], fin: rnd(H * .12, H * .42)});
-    if (e === "crema") {
-      for (let i = 0; i < 4 * k; i++) P.push({t: "llama", x: rnd(W * .62, W * .95), y: H - rnd(0, H * .08), vx: rnd(-.6, .6), vy: rnd(-3.2, -1.4), r: rnd(6, 18), v: 1});
-      if (Math.random() < .5 * k) P.push({t: "brasa", x: rnd(W * .6, W * .97), y: H * .75, vx: rnd(-.8, .8), vy: rnd(-2.5, -1), r: rnd(1, 2.6), v: 1, c: "#FFC16B"});
+    if (e === "crema") { // la foto ya tiene las llamas: solo pavesas que suben
+      for (let i = 0; i < 1.2 * k; i++) P.push({t: "brasa", x: rnd(W * .35, W), y: H * rnd(.6, 1), vx: rnd(-.7, .7), vy: rnd(-2.4, -.8), r: rnd(1, 2.8), v: 1, c: Math.random() < .5 ? "#FFC16B" : "#FF8A3D"});
     }
   }
   function dibujar(ts) {

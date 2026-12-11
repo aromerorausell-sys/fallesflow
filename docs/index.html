@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="preload" as="image" href="img/bienvenida.jpg" media="(min-width: 861px)">
+<link rel="preload" as="image" href="img/bienvenida-movil.jpg" media="(max-width: 860px)">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
 <style>
 :root{
   --tinta:#1B2A41; --suave:#5B6B82; --papel:#F4F6F8; --linea:#DDE3EA; --blanco:#fff;
@@ -25,7 +27,12 @@ button,input,select{font:inherit;color:inherit}
 
 .app{display:grid;grid-template-columns:var(--panel) 1fr;height:calc(100dvh - var(--barra));scroll-margin-top:var(--barra)}
 .panel{background:var(--blanco);border-right:1px solid var(--linea);overflow:auto;display:flex;flex-direction:column;z-index:2}
-#mapa{height:100%;z-index:1}
+.mapa-wrap{position:relative;height:100%;z-index:1}
+#mapa{position:absolute;inset:0}
+.mapa-wrap .leyenda{position:absolute;right:12px;bottom:28px;z-index:2}
+.btn-3d{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 10px rgba(27,42,65,.18);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.maplibregl-popup-content{font:14px/1.45 "Atkinson Hyperlegible",sans-serif;border-radius:10px;padding:10px 12px}
+.maplibregl-popup-content h3{font-size:16px;margin-bottom:4px}
 
 .cab{padding:18px 20px 6px}
 .cab h1{font-size:26px;font-weight:800;letter-spacing:-.01em}
@@ -117,25 +124,18 @@ button,input,select{font:inherit;color:inherit}
 .pie a{color:var(--azul)}
 
 /* mapa */
-.base-gris{filter:grayscale(1) brightness(1.07) contrast(.85)}
-.leaflet-container{background:#EEF0F2;font-family:"Atkinson Hyperlegible",sans-serif}
 .leyenda{background:rgba(255,255,255,.95);padding:12px 14px;border-radius:12px;box-shadow:0 2px 12px rgba(27,42,65,.16);font-size:14px;line-height:2}
 .leyenda .l-cinta{display:inline-block;width:30px;height:8px;margin-right:8px;vertical-align:middle;background:repeating-linear-gradient(90deg,var(--rojo) 0 7px,#fff 7px 12px);border:1px solid var(--rojo)}
 .leyenda .l-puede{display:inline-block;width:30px;height:0;border-top:4px dotted var(--naranja);margin-right:8px;vertical-align:middle}
 .leyenda .l-punto{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 17px 0 9px;vertical-align:middle;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.15)}
-.etq-calle{background:var(--rojo);color:#fff;border:0;border-radius:4px;font-weight:700;font-size:12px;padding:2px 6px;box-shadow:none}
-.etq-calle::before{display:none}
 .pin-salida{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--verde);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .pin-num{width:24px;height:24px;background:#000;color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.leaflet-tooltip{font:13px "Atkinson Hyperlegible",sans-serif}
-.leaflet-popup-content{font:14px/1.45 "Atkinson Hyperlegible",sans-serif}
-.leaflet-popup-content h3{font-size:16px;margin-bottom:4px}
 
 @media (max-width: 860px){
   .app{display:flex;flex-direction:column;height:auto}
   .panel{display:contents}
   .cab{order:1;background:var(--blanco)} #cuando{order:2;background:var(--blanco)} .resumen{order:3}
-  #mapa{order:4;height:55vh;flex:none}
+  .mapa-wrap{order:4;height:60vh;flex:none}
   .acciones{order:5;background:var(--blanco);padding-top:12px} .vista{order:6;background:var(--blanco)} .pie{order:7;background:var(--blanco)}
   .dia b{font-size:17px} .dia span{font-size:10.5px}
 }
@@ -168,6 +168,25 @@ button,input,select{font:inherit;color:inherit}
 .capa-lejos{z-index:-2;color:var(--c1);opacity:.75;transform:translate3d(calc(var(--mx)*-12px),calc(var(--my)*-6px + var(--s)*-40px),0) scale(calc(1 + var(--s)*.08))}
 .capa-medio{z-index:-1;color:var(--c2);transform:translate3d(calc(var(--mx)*-26px),calc(var(--my)*-10px + var(--s)*-20px),0) scale(calc(1 + var(--s)*.22))}
 .capa-cerca{z-index:2;color:var(--c3);height:62%;right:4%;transform:translate3d(calc(var(--mx)*-48px),calc(var(--my)*-14px),0) scale(calc(1 + var(--s)*.55));transform-origin:70% 100%}
+.foto{position:absolute;inset:0;z-index:-2;background:var(--img) var(--pos,60% 40%)/cover no-repeat;opacity:0;transition:opacity 1.2s ease;transform:scale(calc(1.04 + var(--s)*.12)) translate3d(calc(var(--mx)*-14px),calc(var(--my)*-8px),0)}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,4,2,.8) 0%,rgba(12,4,2,.45) 42%,rgba(12,4,2,0) 70%),linear-gradient(0deg,rgba(12,4,2,.45) 0%,rgba(12,4,2,0) 30%)}
+.foto[data-f="bienvenida"]{--img:url(img/bienvenida.jpg);--pos:65% 35%}
+.foto[data-f="mascleta"]{--img:url(img/mascleta.jpg);--pos:60% 40%}
+.foto[data-f="ofrenda"]{--img:url(img/ofrenda.jpg);--pos:70% 40%}
+.foto[data-f="nit"]{--img:url(img/nit.jpg);--pos:55% 40%}
+.foto[data-f="crema"]{--img:url(img/crema.jpg);--pos:60% 40%}
+.hero[data-escena="bienvenida"] .foto[data-f="bienvenida"],.hero[data-escena="mascleta"] .foto[data-f="mascleta"],.hero[data-escena="ofrenda"] .foto[data-f="ofrenda"],.hero[data-escena="nit"] .foto[data-f="nit"],.hero[data-escena="crema"] .foto[data-f="crema"]{opacity:1}
+.capa,.nubes{display:none}
+.credito{position:absolute;z-index:6;left:clamp(20px,5vw,72px);bottom:16px;font-size:11.5px;color:rgba(255,255,255,.7)}
+@media (max-width: 860px){
+  .foto{--pos:50% 40%}
+  .foto[data-f="bienvenida"]{--img:url(img/bienvenida-movil.jpg)}
+  .foto[data-f="mascleta"]{--img:url(img/mascleta-movil.jpg)}
+  .foto[data-f="ofrenda"]{--img:url(img/ofrenda-movil.jpg)}
+  .foto[data-f="nit"]{--img:url(img/nit-movil.jpg)}
+  .foto[data-f="crema"]{--img:url(img/crema-movil.jpg);--pos:68% 40%}
+  .foto::after{background:linear-gradient(0deg,rgba(12,4,2,.85) 0%,rgba(12,4,2,.4) 55%,rgba(12,4,2,.15) 100%)}
+}
 #particulas{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
 .nubes{position:absolute;left:-10%;right:-10%;bottom:-6%;height:42%;z-index:3;pointer-events:none;
   transform:translate3d(calc(var(--mx)*-60px),calc(var(--s)*-60px),0)}
@@ -224,6 +243,11 @@ button,input,select{font:inherit;color:inherit}
 
 <section class="hero" id="hero" data-escena="bienvenida" aria-label="FallesFlow 2027">
   <div class="cielo"></div>
+  <div class="foto" data-f="bienvenida" aria-hidden="true"></div>
+  <div class="foto" data-f="mascleta" aria-hidden="true"></div>
+  <div class="foto" data-f="ofrenda" aria-hidden="true"></div>
+  <div class="foto" data-f="nit" aria-hidden="true"></div>
+  <div class="foto" data-f="crema" aria-hidden="true"></div>
   <div class="capa capa-lejos"></div>
   <div class="capa capa-medio"></div>
   <canvas id="particulas" aria-hidden="true"></canvas>
@@ -237,6 +261,7 @@ button,input,select{font:inherit;color:inherit}
     <div class="ctas"><button type="button" class="cta uno" id="cta-calles"></button><button type="button" class="cta dos" id="cta-ruta"></button></div>
   </div>
   <div class="escenas" id="escenas"></div>
+  <span class="credito" id="credito"></span>
   <a class="bajar" href="#app"><span id="bajar-txt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
@@ -299,10 +324,14 @@ button,input,select{font:inherit;color:inherit}
     </section>
     <footer class="pie"><span data-t="pie"></span> <a href="https://github.com/aromerorausell-sys/fallesflow" target="_blank" rel="noopener" data-t="comoFunciona"></a></footer>
   </aside>
-  <div id="mapa"></div>
+  <div class="mapa-wrap">
+    <div id="mapa" aria-label="Mapa"></div>
+    <div class="leyenda" id="leyenda"></div>
+    <button type="button" class="btn-3d" id="btn-3d" aria-label="2D / 3D">2D</button>
+  </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script src="js/hero.js"></script>

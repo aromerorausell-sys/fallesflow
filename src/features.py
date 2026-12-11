@@ -24,6 +24,7 @@ def construir(h, geo):
     df["ev_noche_fuegos"]=((m==3)&dd.isin([15,16,17,18])&(h_.isin([23,0,1]))).astype(int)
     df["ev_cremà"]=((m==3)&(dd==19)&(h_>=20)).astype(int)
     df["ev_plantà"]=((m==3)&(((dd==15)&(h_>=20))|((dd==16)&(h_<=8)))).astype(int)
+    geo=geo[geo.latitude.between(39.38,39.56)&geo.longitude.between(-0.45,-0.28)]  # quita 17 espiras con coordenadas erróneas
     g=geo.set_index("detector_id")
     df=df.join(g,on="detector_id").dropna(subset=["latitude"])
     df["dist_plaza"]=dist(df.latitude,df.longitude,PLAZA)

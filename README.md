@@ -29,38 +29,56 @@ En la semana grande, casi ninguna calle llega a "congestionada" (0,1 % de los tr
 
 ![Predicción 2027](resultados/prediccion_cortes_2027.png)
 
-| Día | Calles cortadas en el pico | Hora pico | Media 10-23 h |
+| Día 2027 | Calles cortadas en el pico | Hora pico | Media 10-23 h |
 |---|---|---|---|
-| Lun 15 · Plantà | 23 | 14:00 | 9 |
-| Mar 16 | 24 | 14:00 | 9 |
-| Mié 17 · Ofrenda | 42 | 23:00 | 31 |
-| Jue 18 · Ofrenda + Nit del Foc | 49 | 23:00 | 39 |
-| Vie 19 · Cremà | **87** | 01:00 (madrugada tras la Nit del Foc) | 47 |
+| Lun 15 · Plantà | 25 | 14:00 (mascletà) | 11 |
+| Mar 16 | 42 | 23:00 | 22 |
+| Mié 17 · Ofrenda | 66 | 00:00 (noche del 16 al 17) | 43 |
+| Jue 18 · Ofrenda + Nit del Foc | 82 | 00:00 (noche del 17 al 18) | 49 |
+| Vie 19 · Cremà | **97** | 01:00 (madrugada tras la Nit del Foc) | 58 |
 
-**Índice de concentración por zona** (% de calles de la zona cortadas, media 10-23 h):
+**Índice de concentración por zona** (% de tramos vigilados de la zona que estarán cortados, media 10-23 h):
 
 | Zona | Lun 15 | Mar 16 | Mié 17 | Jue 18 | Vie 19 |
 |---|---|---|---|---|---|
-| Plaza del Ayuntamiento | 19 | 19 | 80 | 91 | 95 |
-| Ciutat Vella / Pl. de la Virgen | 3 | 3 | 33 | 40 | 44 |
-| Eixample / Gran Vía | 0 | 1 | 10 | 18 | 34 |
-| Russafa | 11 | 11 | 16 | 21 | 28 |
-| Extramurs / Abastos | 0 | 0 | 7 | 11 | 13 |
-| Alameda / Monteolivete | 9 | 8 | 10 | 10 | 12 |
+| Plaza del Ayuntamiento | 23 | 42 | 79 | 85 | **93** |
+| Ciutat Vella / Pl. de la Virgen | 5 | 14 | 42 | 47 | 57 |
+| Eixample / Gran Vía | 2 | 17 | 32 | 39 | 50 |
+| Russafa | 12 | 15 | 20 | 20 | 27 |
+| Alameda / Monteolivete | 9 | 12 | 15 | 17 | 17 |
+| Campanar / Pérez Galdós | 0 | 3 | 8 | 11 | 15 |
+| Extramurs / Abastos | 0 | 3 | 8 | 9 | 17 |
+| Pla del Real / Blasco Ibáñez | 0 | 2 | 5 | 6 | 5 |
 
 El detalle por calle y hora está en [`resultados/prediccion_cortes_2027.csv`](resultados/prediccion_cortes_2027.csv) y las calles más probables de cada día en [`resultados/resumen_fallas_2027.json`](resultados/resumen_fallas_2027.json).
 
-**Validación** (entrenado solo con 2023 y probado en la semana grande de 2024, que el modelo no había visto):
+### Verificación del modelo de cortes
+**Prueba principal, "deja un día fuera":** se entrena con todos los días menos uno de la semana grande y se predice ese día, repitiéndolo para los 7 días disponibles. Es la mejor estimación del modelo final.
 
-| | Precisión | Recall | F1 |
-|---|---|---|---|
-| **FallesFlow** (AUC 0,94) | 0,48 | **0,69** | **0,56** |
-| "Igual que un día normal" | 1,00 | 0,10 | 0,18 |
-| "Igual que el mismo día y hora de 2023" | 0,74 | 0,25 | 0,38 |
+| Día predicho | Recall | Precisión | F1 | Pico real | Pico previsto |
+|---|---|---|---|---|---|
+| 15/03/2023 | 0,81 | 0,99 | 0,89 | 25 | 21 |
+| 17/03/2023 | 0,32 | 0,87 | 0,47 | 81 | 53 |
+| 18/03/2023 | 0,79 | 0,99 | 0,88 | 90 | 83 |
+| 19/03/2023 | 0,88 | 0,87 | 0,88 | 91 | 86 |
+| 15/03/2024 | 0,93 | 0,52 | 0,67 | 22 | 46 |
+| 16/03/2024 | 0,40 | 0,92 | 0,56 | 75 | 26 |
+| 17/03/2024 (4 h) | 0,86 | 0,72 | 0,79 | 75 | 70 |
+| **Global** | **0,67** | **0,87** | **0,76** | AUC 0,98 | error ±12 calles/hora |
 
-El modelo acierta bien **qué calles** se cortan, pero afina peor **cuándo**: subestima el pico del sábado noche de 2024. Con solo dos semanas grandes parciales (2023 sin el 16, 2024 solo hasta el 17) es su principal limitación.
+- **Validación cruzada entre años:** 2023 → 2024: AUC 0,97, F1 0,55. 2024 → 2023: AUC 0,96, F1 0,62. Estable con distintas semillas (F1 0,56-0,58).
+- **Sin fuga de datos:** el "corte habitual" de cada calle se calcula solo con días anteriores al 15 de marzo.
+- **Calibrado:** la probabilidad se corrige con una regresión isotónica ajustada sobre las predicciones de la validación.
+- **Puntos débiles:** el primer día de ofrenda y la noche del 16, que solo aparecen una vez en los datos. El 16 de 2024 fue sábado y el 16 de 2027 es martes, así que la cifra de ese día es la menos fiable.
 
 ![Validación cortes 2024](resultados/validacion_cortes_2024.png)
+
+## 📍 Zona del estudio
+
+- **Ciudad de València**, en un radio de unos **4,4 km alrededor de la Plaza del Ayuntamiento** (lat 39,440-39,500; lon -0,418 a -0,325). Aproximadamente de Benicalap (norte) a Malilla (sur) y de Campanar (oeste) al Cabanyal (este).
+- **Calles cortadas:** 367 tramos de la **red principal** que vigila el Ayuntamiento (avenidas, grandes vías, puentes y pasos inferiores): 44 a menos de 1 km de la Plaza, 105 entre 1 y 2 km, 201 entre 2 y 4 km y 17 a más de 4 km.
+- **Aforo de coches:** 1.210 espiras en la misma área. Se han quitado 17 con coordenadas erróneas.
+- **Qué NO cubre:** las **calles interiores** de Ciutat Vella, Russafa o el Carmen (Caballeros, Cuba, Sueca…), donde están muchas fallas pero el Ayuntamiento no publica su estado. Tampoco las pedanías ni el área metropolitana. Por eso el "índice de concentración" mide la presión sobre las **calles principales** que rodean esas zonas, no la gente dentro de cada falla.
 
 ## Modelo de tráfico
 

@@ -1,0 +1,135 @@
+{
+ "por_dia": [
+  {
+   "dia": "15/03/2023",
+   "horas": 24,
+   "recall": 0.81,
+   "precision": 0.99,
+   "f1": 0.89,
+   "auc": 0.998,
+   "reales_h": 7.4,
+   "previstas_h": 6.6,
+   "pico_real": 25,
+   "pico_previsto": 21
+  },
+  {
+   "dia": "17/03/2023",
+   "horas": 24,
+   "recall": 0.32,
+   "precision": 0.87,
+   "f1": 0.47,
+   "auc": 0.974,
+   "reales_h": 51.2,
+   "previstas_h": 22.1,
+   "pico_real": 81,
+   "pico_previsto": 53
+  },
+  {
+   "dia": "18/03/2023",
+   "horas": 24,
+   "recall": 0.79,
+   "precision": 0.99,
+   "f1": 0.88,
+   "auc": 0.996,
+   "reales_h": 62.3,
+   "previstas_h": 50.1,
+   "pico_real": 90,
+   "pico_previsto": 83
+  },
+  {
+   "dia": "19/03/2023",
+   "horas": 24,
+   "recall": 0.88,
+   "precision": 0.87,
+   "f1": 0.88,
+   "auc": 0.985,
+   "reales_h": 58.5,
+   "previstas_h": 57.2,
+   "pico_real": 91,
+   "pico_previsto": 86
+  },
+  {
+   "dia": "15/03/2024",
+   "horas": 24,
+   "recall": 0.93,
+   "precision": 0.52,
+   "f1": 0.67,
+   "auc": 0.99,
+   "reales_h": 8.7,
+   "previstas_h": 16.6,
+   "pico_real": 22,
+   "pico_previsto": 46
+  },
+  {
+   "dia": "16/03/2024",
+   "horas": 24,
+   "recall": 0.4,
+   "precision": 0.92,
+   "f1": 0.56,
+   "auc": 0.969,
+   "reales_h": 26.5,
+   "previstas_h": 14.7,
+   "pico_real": 75,
+   "pico_previsto": 26
+  },
+  {
+   "dia": "17/03/2024",
+   "horas": 4,
+   "recall": 0.86,
+   "precision": 0.72,
+   "f1": 0.79,
+   "auc": 0.974,
+   "reales_h": 53.2,
+   "previstas_h": 58.4,
+   "pico_real": 75,
+   "pico_previsto": 70
+  }
+ ],
+ "global": {
+  "auc": 0.983,
+  "f1": 0.758,
+  "precision": 0.871,
+  "recall": 0.671,
+  "error_medio_calles_por_hora": 12.1,
+  "error_relativo_%": 33.4,
+  "corr_horaria": 0.77
+ },
+ "calibracion": [
+  {
+   "index": "(0.0, 0.1]",
+   "prob_media": "0.0",
+   "frecuencia_real": "0.02",
+   "n": "48622"
+  },
+  {
+   "index": "(0.1, 0.3]",
+   "prob_media": "0.19",
+   "frecuencia_real": "0.43",
+   "n": "1031"
+  },
+  {
+   "index": "(0.3, 0.5]",
+   "prob_media": "0.39",
+   "frecuencia_real": "0.63",
+   "n": "531"
+  },
+  {
+   "index": "(0.5, 0.7]",
+   "prob_media": "0.59",
+   "frecuencia_real": "0.66",
+   "n": "523"
+  },
+  {
+   "index": "(0.7, 0.9]",
+   "prob_media": "0.82",
+   "frecuencia_real": "0.81",
+   "n": "786"
+  },
+  {
+   "index": "(0.9, 1.0]",
+   "prob_media": "0.98",
+   "frecuencia_real": "0.93",
+   "n": "2823"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "A_2023_a_2024 (sin fuga)": {
+  "auc": 0.965,
+  "precision": 0.418,
+  "recall": 0.818,
+  "f1": 0.553,
+  "cortes_reales_por_hora": 20.4,
+  "cortes_previstos_por_hora": 38.7,
+  "error_medio_n_calles_por_hora": 21.8,
+  "corr_horaria": 0.74
+ },
+ "B_2024_a_2023 (inversa)": {
+  "auc": 0.963,
+  "precision": 0.889,
+  "recall": 0.479,
+  "f1": 0.622,
+  "cortes_reales_por_hora": 44.9,
+  "cortes_previstos_por_hora": 25.1,
+  "error_medio_n_calles_por_hora": 19.9,
+  "corr_horaria": 0.77
+ },
+ "estabilidad_semillas_A": [
+  0.584,
+  0.572,
+  0.56
+ ],
+ "B_dia_15": {
+  "auc": 0.998,
+  "precision": 0.987,
+  "recall": 0.853,
+  "f1": 0.915,
+  "cortes_reales_por_hora": 7.4,
+  "cortes_previstos_por_hora": 6.8,
+  "error_medio_n_calles_por_hora": 1.0,
+  "corr_horaria": 0.99
+ },
+ "B_dia_17": {
+  "auc": 0.946,
+  "precision": 0.906,
+  "recall": 0.283,
+  "f1": 0.431,
+  "cortes_reales_por_hora": 51.2,
+  "cortes_previstos_por_hora": 18.2,
+  "error_medio_n_calles_por_hora": 33.0,
+  "corr_horaria": 0.79
+ },
+ "B_dia_18": {
+  "auc": 0.966,
+  "precision": 0.897,
+  "recall": 0.616,
+  "f1": 0.73,
+  "cortes_reales_por_hora": 62.3,
+  "cortes_previstos_por_hora": 43.4,
+  "error_medio_n_calles_por_hora": 19.3,
+  "corr_horaria": 0.79
+ },
+ "B_dia_19": {
+  "auc": 0.945,
+  "precision": 0.85,
+  "recall": 0.457,
+  "f1": 0.595,
+  "cortes_reales_por_hora": 58.5,
+  "cortes_previstos_por_hora": 32.1,
+  "error_medio_n_calles_por_hora": 26.4,
+  "corr_horaria": 0.28
+ }
+}

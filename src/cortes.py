@@ -56,7 +56,8 @@ def variables(df):
     return X
 h["anyo"]=h.t.dt.year
 # tasa de corte del tramo en días normales (fuera de 15-19) de su año
-norm=h[~h.t.dt.day.between(15,19)].groupby(["segment_id","anyo"]).y.mean().rename("corte_normal")
+# corte habitual: solo días ANTERIORES a la semana grande (sin fuga)
+norm=h[h.t.dt.day<15].groupby(["segment_id","anyo"]).y.mean().rename("corte_normal")
 h=h.join(norm,on=["segment_id","anyo"]); h["corte_normal"]=h.corte_normal.fillna(h.groupby("segment_id").corte_normal.transform("mean")).fillna(0)
 X=variables(h); X["corte_normal"]=h.corte_normal.values
 FEAT=list(X.columns)
@@ -84,12 +85,23 @@ json.dump(res,open("resultados/validacion_cortes.json","w"),indent=1,ensure_asci
 h.assign(p=np.nan).iloc[np.where(te)[0]].assign(p=p).to_parquet("resultados/val_cortes_2024.parquet")
 
 # ---------- 4. modelo final 2023+2024 -> predicción Fallas 2027
+# calibración: predicciones "deja un día fuera" -> regresión isotónica (corrige que el modelo se quede corto)
+from sklearn.isotonic import IsotonicRegression
+P=np.full(len(h),np.nan)
+for a,dd in [(2023,15),(2023,17),(2023,18),(2023,19),(2024,15),(2024,16),(2024,17)]:
+    te_=((h.anyo==a)&(h.t.dt.day==dd)).values
+    P[te_]=modelo().fit(X[~te_],h.y[~te_]).predict_proba(X[te_])[:,1]
+ok=~np.isnan(P); iso=IsotonicRegression(out_of_bounds="clip").fit(P[ok],h.y[ok])
+c0=pd.DataFrame({"t":h.t[ok].values,"y":h.y[ok].values,"p":P[ok],"pc":iso.predict(P[ok])}).groupby("t").sum()
+cal={"error_calles_hora_sin_calibrar":round((c0.p-c0.y).abs().mean(),1),"error_calles_hora_calibrado":round((c0.pc-c0.y).abs().mean(),1),
+     "error_relativo_sin_%":round((c0.p-c0.y).abs().sum()/c0.y.sum()*100,1),"error_relativo_cal_%":round((c0.pc-c0.y).abs().sum()/c0.y.sum()*100,1)}
+print("calibración:",cal); json.dump(cal,open("resultados/calibracion_cortes.json","w"),indent=1)
 mf=modelo().fit(X,h.y)
 horas=pd.date_range("2027-03-15","2027-03-19 23:00",freq="h")
 g=pd.MultiIndex.from_product([seg.index,horas],names=["segment_id","t"]).to_frame(index=False)
 g["corte_normal"]=g.segment_id.map(h.groupby("segment_id").corte_normal.mean()).fillna(0)
 Xg=variables(g); Xg["corte_normal"]=g.corte_normal.values
-g["prob_corte"]=mf.predict_proba(Xg[FEAT])[:,1]
+g["prob_corte"]=iso.predict(mf.predict_proba(Xg[FEAT])[:,1])
 g=g.join(seg,on="segment_id")
 g.to_csv("resultados/prediccion_cortes_2027.csv",index=False)
 print("predicción 2027:",len(g),"filas")

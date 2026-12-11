@@ -71,7 +71,7 @@ form.ruta select,form.ruta input[type=number]{width:100%;padding:9px 10px;border
 .salida{font-size:14px;margin-top:6px;color:var(--tinta-suave)}
 .itinerario{list-style:none;margin:16px 0 0;padding:0;counter-reset:p}
 .itinerario li{position:relative;padding:0 0 14px 38px;counter-increment:p}
-.itinerario li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--azulejo);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.itinerario li::before{content:counter(p);position:absolute;left:0;top:0;width:24px;height:24px;background:#000;color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
 .itinerario li:not(:last-child)::after{content:"";position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:var(--linea)}
 .itinerario b{display:block}
 .itinerario span{font-size:14px;color:var(--tinta-suave)}
@@ -94,14 +94,20 @@ form.ruta select,form.ruta input[type=number]{width:100%;padding:9px 10px;border
 .mecha .ayuda a{color:var(--azulejo)}
 
 /* leyenda del mapa */
-.leyenda{background:#fff;padding:10px 12px;border-radius:12px;box-shadow:0 2px 10px rgba(27,42,65,.15);font-size:13px;line-height:1.7}
-.leyenda i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.leyenda .punto{width:10px;height:10px;border-radius:50%;margin:0 8px 0 6px}
+.base-gris{filter:grayscale(1) brightness(1.06) contrast(.88)}
+.leaflet-container{background:#EEF0F2}
+.leyenda{background:rgba(255,255,255,.94);padding:14px 16px;border-radius:12px;box-shadow:0 2px 14px rgba(27,42,65,.14);font-size:13px;line-height:1.9;min-width:200px}
+.leyenda h3{font-size:19px;font-weight:700;margin-bottom:2px}
+.leyenda .ley-sub{color:var(--tinta-suave);margin-bottom:8px;line-height:1.3}
+.leyenda i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.leyenda .punto{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 13px 0 5px;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+.leyenda .cuadro{display:inline-grid;place-items:center;width:16px;height:16px;background:#000;color:#fff;font-size:10px;font-weight:700;margin:0 11px 0 3px;vertical-align:middle}
+.btn-mapa{width:34px;height:34px;border:2px solid rgba(0,0,0,.2);border-radius:4px;background:#fff;cursor:pointer;font-size:18px;line-height:1}
 .leaflet-tooltip{font:13px "Atkinson Hyperlegible",sans-serif}
 .leaflet-popup-content{font:14px/1.45 "Atkinson Hyperlegible",sans-serif;margin:12px 14px}
 .leaflet-popup-content h3{font-size:16px;margin-bottom:4px}
 .pin-salida{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--huerta);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.pin-num{width:26px;height:26px;border-radius:50%;background:var(--azulejo);color:#fff;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font-size:13px}
+.pin-num{width:24px;height:24px;background:#000;color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 
 @media (max-width: 860px){
   :root{--mecha:112px}
@@ -222,26 +228,45 @@ function color(p) {
   if (p >= 70) return {c: "#E8431C", w: 6, o: .95};
   if (p >= 40) return {c: "#F2A900", w: 5, o: .9};
   if (p >= 15) return {c: "#F7D27A", w: 3, o: .85};
-  return {c: "#8D99AB", w: 2, o: .35};
+  return {c: "#8D99AB", w: 2, o: 0};
 }
 
 let TRAMOS, PRED, FALLAS, capaTramos, capaFallas, capaRuta, marcaSalida, salida = null, eligiendoSalida = false;
 let hora = 86;
 const mapa = L.map("mapa", {zoomControl: true, preferCanvas: true}).setView([39.4699, -0.3763], 14);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  maxZoom: 19, subdomains: "abcd",
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Datos: Ajuntament de València (CC-BY 4.0)'
+// Mapa base: OpenStreetMap (sin clave) pasado a gris claro con CSS (.base-gris)
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, className: "base-gris",
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Datos: Ajuntament de València (CC-BY 4.0)'
 }).addTo(mapa);
+
+const CENTRO = [39.4699, -0.3763];
+const recentrar = L.control({position: "topleft"});
+recentrar.onAdd = () => {
+  const b = L.DomUtil.create("button", "btn-mapa");
+  b.type = "button"; b.title = "Volver a la Plaza del Ayuntamiento"; b.setAttribute("aria-label", b.title);
+  b.innerHTML = "&#8634;";
+  L.DomEvent.on(b, "click", e => { L.DomEvent.stop(e); mapa.setView(CENTRO, 14); });
+  return b;
+};
+recentrar.addTo(mapa);
+
+// colores de las fallas por sección
+const COL_FALLA = {E: "#1B2A41", P: "#3A78C2", R: "#9FB4CC"};
+const grupo = s => s === "E" ? "E" : (s === "1A" || s === "1B") ? "P" : "R";
 
 const leyenda = L.control({position: "bottomright"});
 leyenda.onAdd = () => {
   const d = L.DomUtil.create("div", "leyenda");
-  d.innerHTML = `<div><i style="background:#E8431C"></i>Cortada casi seguro (70 %+)</div>
-    <div><i style="background:#F2A900"></i>Probable (40-69 %)</div>
-    <div><i style="background:#F7D27A"></i>Posible (15-39 %)</div>
-    <div><i style="background:#8D99AB;opacity:.6"></i>Abierta</div>
-    <div><span class="punto" style="display:inline-block;background:#1B2A41"></span>Falla Especial</div>
-    <div><span class="punto" style="display:inline-block;background:#fff;border:2px solid #1B2A41;width:8px;height:8px"></span>Otras fallas</div>`;
+  d.innerHTML = `<h3 id="ley-titulo">FallesFlow 2027</h3>
+    <div class="ley-sub" id="ley-sub"></div>
+    <div><i style="background:#E8431C"></i>Calle cortada casi seguro</div>
+    <div><i style="background:#F2A900"></i>Corte probable</div>
+    <div><i style="background:#F7D27A"></i>Corte posible</div>
+    <div><span class="punto" style="background:${COL_FALLA.E}"></span>Falla Especial</div>
+    <div><span class="punto" style="background:${COL_FALLA.P}"></span>Falla de Primera</div>
+    <div><span class="punto" style="background:${COL_FALLA.R}"></span>Otras fallas</div>
+    <div><span class="cuadro">1</span>Parada de tu ruta</div>`;
   return d;
 };
 leyenda.addTo(mapa);
@@ -270,11 +295,12 @@ function iniciar() {
 
   capaFallas = L.geoJSON(FALLAS, {
     pointToLayer: (f, ll) => {
-      const esp = f.properties.seccion === "E";
-      return L.circleMarker(ll, {radius: esp ? 7 : 4.5, color: "#1B2A41", weight: 2, fillColor: esp ? "#1B2A41" : "#fff", fillOpacity: 1});
+      const g = grupo(f.properties.seccion);
+      return L.circleMarker(ll, {radius: g === "E" ? 8 : g === "P" ? 6.5 : 5, color: "#fff", weight: 2, fillColor: COL_FALLA[g], fillOpacity: 1});
     },
     onEachFeature: (f, l) => {
       const p = f.properties;
+      l.bindTooltip(p.nombre, {direction: "top", offset: [0, -6]});
       l.bindPopup(`<h3>${p.nombre}</h3>Sección ${nombreSeccion(p.seccion)}${p.lema ? `<br>Lema 2026: «${p.lema}»` : ""}${p.artista ? `<br>Artista: ${p.artista}` : ""}`);
     }
   }).addTo(mapa);
@@ -338,6 +364,8 @@ function fijarHora(i) {
   document.getElementById("cuando").textContent = e.texto;
   document.getElementById("acto").textContent = acto(e.dia, e.h);
   document.getElementById("ncortes").textContent = Math.round(window.TOTALES[hora]);
+  document.getElementById("ley-titulo").textContent = e.texto;
+  document.getElementById("ley-sub").textContent = acto(e.dia, e.h);
   capaTramos.setStyle(f => { const s = color(prob(f.properties.id, hora)); return {color: s.c, weight: s.w, opacity: s.o}; });
   pintarCalles(); pintarZonas();
 }

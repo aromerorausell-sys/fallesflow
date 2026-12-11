@@ -3,443 +3,337 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FallesFlow 2027 · Calles cortadas y rutas para ver fallas</title>
-<meta name="description" content="Predicción con machine learning de las calles cortadas en la semana grande de Fallas 2027 (15-19 de marzo) y rutas a pie para ver fallas evitando las zonas con más presión.">
+<title>FallesFlow 2027 · Calles cortadas en Fallas, hora a hora</title>
+<meta name="description" content="Qué calles estarán cortadas en la semana grande de Fallas 2027 (15-19 de marzo), hora a hora, y rutas a pie para ver fallas. En español, valencià, English, Deutsch y Français.">
+<meta property="og:title" content="FallesFlow 2027 · Calles cortadas en Fallas">
+<meta property="og:description" content="Predicción con machine learning de las calles cortadas en Fallas 2027 y rutas a pie para ver fallas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/bienvenida.jpg" media="(min-width: 861px)">
+<link rel="preload" as="image" href="img/bienvenida-movil.jpg" media="(max-width: 860px)">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
 <style>
 :root{
-  --tinta:#1B2A41; --tinta-suave:#4A5A73; --papel:#F6F7F9; --linea:#DCE1E8;
-  --polvora:#E8431C; --taronja:#F2A900; --taronja-claro:#F7D27A; --azulejo:#1D5FA8; --huerta:#2E8B6A;
-  --panel:380px; --mecha:118px;
+  --tinta:#1B2A41; --suave:#5B6B82; --papel:#F4F6F8; --linea:#DDE3EA; --blanco:#fff;
+  --rojo:#E0301E; --naranja:#F08A00; --verde:#1F9D6B; --azul:#1D5FA8;
+  --panel:420px; --barra:56px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--papel);color:var(--tinta);
-  font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+html,body{margin:0;height:100%;background:var(--papel);color:var(--tinta);font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--azulejo);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 
-.app{display:grid;grid-template-columns:var(--panel) 1fr;grid-template-rows:1fr var(--mecha);height:100dvh}
-#mapa{grid-column:2;grid-row:1;z-index:1}
+.app{display:grid;grid-template-columns:var(--panel) 1fr;height:calc(100dvh - var(--barra));scroll-margin-top:var(--barra)}
+.panel{background:var(--blanco);border-right:1px solid var(--linea);overflow:auto;display:flex;flex-direction:column;z-index:2}
+.mapa-wrap{position:relative;height:100%;z-index:1}
+#mapa{position:absolute;inset:0}
+.mapa-wrap .leyenda{position:absolute;right:12px;bottom:28px;z-index:2}
+.btn-3d{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 10px rgba(27,42,65,.18);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.maplibregl-popup-content{font:14px/1.45 "Atkinson Hyperlegible",sans-serif;border-radius:10px;padding:10px 12px}
+.maplibregl-popup-content h3{font-size:16px;margin-bottom:4px}
 
-/* panel */
-.panel{grid-column:1;grid-row:1 / span 2;background:#fff;border-right:1px solid var(--linea);
-  display:flex;flex-direction:column;min-height:0;z-index:2}
-.marca{padding:20px 22px 14px}
-.marca h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
-.marca h1 span{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--tinta-suave);margin-top:6px;font-family:"Atkinson Hyperlegible",sans-serif;line-height:1.4}
-.momento{margin:0 22px 14px;padding:14px 16px;border-radius:14px;background:var(--tinta);color:#fff}
-.momento .cuando{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;font-weight:700}
-.momento .acto{color:#FFD9CC;font-size:15px}
-.momento .cifra{display:flex;align-items:baseline;gap:8px;margin-top:8px}
-.momento .cifra b{font-family:"Bricolage Grotesque",sans-serif;font-size:40px;line-height:1;color:#FF8A66}
+.cab{padding:18px 20px 6px}
+.cab h1{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.cab p{margin:4px 0 0;color:var(--suave);font-size:15px}
 
-.pestanas{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--linea)}
-.pestanas button{border:0;background:none;padding:10px 10px 12px;cursor:pointer;color:var(--tinta-suave);border-bottom:3px solid transparent;margin-bottom:-1px}
-.pestanas button[aria-selected="true"]{color:var(--tinta);font-weight:700;border-bottom-color:var(--polvora)}
-.vista{flex:1;overflow:auto;padding:16px 22px 24px}
+.bloque{padding:12px 20px}
+.bloque h2{font-size:17px;font-weight:600;margin-bottom:8px}
+
+/* paso 1: cuándo */
+.dias{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dia{border:2px solid var(--linea);background:var(--blanco);border-radius:12px;padding:8px 4px;cursor:pointer;text-align:center;line-height:1.15}
+.dia b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:20px}
+.dia span{font-size:11.5px;color:var(--suave)}
+.dia[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.dia[aria-pressed="true"] span{color:#C9D3E0}
+.momentos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mom{border:2px solid var(--linea);background:var(--blanco);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}
+.mom[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.hora-fina{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--suave)}
+.hora-fina input{flex:1;accent-color:var(--rojo)}
+.hora-fina output{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;min-width:58px;text-align:right;color:var(--tinta)}
+
+/* resumen */
+.resumen{margin:6px 20px 8px;border-radius:16px;padding:16px;background:var(--tinta);color:#fff}
+.resumen .acto{font-size:15px;color:#FFD5C9}
+.resumen .grande{display:flex;align-items:center;gap:12px;margin:8px 0 6px}
+.resumen .grande b{font-family:"Bricolage Grotesque",sans-serif;font-size:46px;line-height:1}
+.resumen .grande span{font-size:16px;line-height:1.2}
+.resumen .frase{font-size:15px;color:#E6ECF3}
+.cinta{display:inline-block;width:44px;height:10px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--rojo) 0 8px,#fff 8px 16px);vertical-align:middle}
+
+/* acciones */
+.acciones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 20px 0}
+.accion{border:2px solid var(--linea);background:var(--blanco);border-radius:14px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13.5px;font-weight:700;text-align:center}
+.accion svg{width:26px;height:26px}
+.accion[aria-selected="true"]{border-color:var(--rojo);background:#FFF2EF}
+.vista{padding:14px 20px 28px}
 .vista[hidden]{display:none}
-.vista p{margin:0 0 12px}
-.nota{font-size:14px;color:var(--tinta-suave)}
+.vista h2{font-size:17px;font-weight:600;margin-bottom:8px}
 
-.lista{list-style:none;margin:0;padding:0}
-.lista li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea);cursor:pointer}
-.lista li:hover .calle{text-decoration:underline}
-.pct{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;text-align:right}
-.pct.alto{color:var(--polvora)} .pct.medio{color:#B57E00}
-.calle{font-size:15px}
-.calle small{display:block;color:var(--tinta-suave);font-size:13px}
+/* calles */
+.calles{list-style:none;margin:0;padding:0}
+.calles li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea);cursor:pointer}
+.calles li:hover .n{text-decoration:underline}
+.etiqueta{flex:none;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#fff}
+.etiqueta.cortada{background:var(--rojo)} .etiqueta.puede{background:var(--naranja)}
+.calles .n{font-size:15.5px}
+.calles .z{display:block;font-size:13px;color:var(--suave)}
+.vacio{padding:14px;border-radius:12px;background:#EAF7F1;color:#145C40;cursor:default;border:0!important}
+.todo-dia{margin:14px 0 0;font-weight:700}
 
-.zona{display:grid;grid-template-columns:1fr 46px;gap:4px 10px;align-items:center;margin-bottom:12px}
-.zona .nombre{font-size:15px}
-.zona .barra{grid-column:1 / span 2;height:8px;border-radius:4px;background:var(--linea);overflow:hidden}
-.zona .barra i{display:block;height:100%;border-radius:4px}
-.consejo{padding:12px 14px;border-left:4px solid var(--huerta);background:#EEF6F2;border-radius:0 10px 10px 0;margin:0 0 14px;font-size:15px}
-.consejo.aviso{border-left-color:var(--polvora);background:#FDEEE9}
+/* zonas semáforo */
+.zonas{display:grid;gap:8px}
+.zona{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--papel)}
+.sem{flex:none;width:16px;height:16px;border-radius:50%}
+.zona b{display:block;font-size:15px}
+.zona span{font-size:13.5px;color:var(--suave)}
 
-form.ruta label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
-form.ruta select,form.ruta input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--linea);border-radius:10px;background:#fff}
-.fila{display:flex;gap:10px}.fila>*{flex:1}
-.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:700}
-.btn.primario{background:var(--azulejo);color:#fff;width:100%;margin-top:16px}
-.btn.secundario{background:var(--papel);border:1px solid var(--linea)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.salida{font-size:14px;margin-top:6px;color:var(--tinta-suave)}
-.itinerario{list-style:none;margin:16px 0 0;padding:0;counter-reset:p}
-.itinerario li{position:relative;padding:0 0 14px 38px;counter-increment:p}
-.itinerario li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--azulejo);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
-.itinerario li:not(:last-child)::after{content:"";position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:var(--linea)}
+/* mi calle */
+.buscar input{width:100%;padding:13px 14px;border:2px solid var(--linea);border-radius:12px;font-size:17px}
+.respuesta{margin-top:12px;padding:16px;border-radius:14px}
+.respuesta h3{font-size:24px;margin-bottom:4px}
+.respuesta.si{background:#FDECE9;color:#8A1D10}
+.respuesta.quiza{background:#FFF3E0;color:#7A4600}
+.respuesta.no{background:#E7F6EF;color:#145C40}
+.respuesta p{margin:4px 0 0}
+.pista-dia{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin-top:10px}
+.pista-dia i{height:16px;border-radius:2px;background:#D8E0E8}
+.pista-dia i.c{background:var(--rojo)} .pista-dia i.p{background:var(--naranja)} .pista-dia i.ahora{outline:2px solid var(--tinta)}
+.pista-leyenda{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:3px}
+
+/* ruta */
+.paso{margin-bottom:14px}
+.paso h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.opciones{display:flex;flex-wrap:wrap;gap:6px}
+.op{border:2px solid var(--linea);background:var(--blanco);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:14.5px}
+.op[aria-pressed="true"]{border-color:var(--azul);background:#EAF1FA;color:#123E70;font-weight:700}
+.estado-salida{font-size:14px;color:var(--suave);margin-top:6px}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;background:var(--azul);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.btn:disabled{background:#AFC2D9;cursor:not-allowed}
+.itinerario{list-style:none;margin:14px 0 0;padding:0}
+.itinerario li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.num{flex:none;width:26px;height:26px;background:#000;color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
 .itinerario b{display:block}
-.itinerario span{font-size:14px;color:var(--tinta-suave)}
-.resumen-ruta{margin-top:12px;padding:12px 14px;background:var(--papel);border-radius:10px;font-size:15px}
+.itinerario span{font-size:13.5px;color:var(--suave)}
+.total-ruta{margin-top:12px;padding:12px;border-radius:12px;background:var(--papel);font-size:15px}
+.nota{font-size:13px;color:var(--suave);margin:14px 0 0}
+.pie{margin-top:auto;padding:14px 20px;font-size:12.5px;color:var(--suave);border-top:1px solid var(--linea)}
+.pie a{color:var(--azul)}
 
-/* mecha: línea de tiempo */
-.mecha{grid-column:2;grid-row:2;background:#fff;border-top:1px solid var(--linea);padding:10px 18px 12px;position:relative;z-index:2}
-.dias{display:grid;grid-template-columns:repeat(5,1fr);font-size:13px;color:var(--tinta-suave);margin-bottom:4px}
-.dias button{border:0;background:none;text-align:left;padding:2px 4px;cursor:pointer;border-radius:6px}
-.dias button:hover{background:var(--papel)}
-.dias b{color:var(--tinta);font-family:"Bricolage Grotesque",sans-serif}
-.pista{position:relative;height:60px}
-#barras{display:flex;align-items:flex-end;gap:1px;height:60px}
-#barras i{flex:1;border-radius:2px 2px 0 0;background:var(--taronja-claro)}
-#barras i.on{background:var(--polvora)}
-#barras i.dia{box-shadow:-1px 0 0 0 var(--tinta-suave)}
-#hora{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.chispa{position:absolute;bottom:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--polvora);box-shadow:0 0 0 4px rgba(232,67,28,.25),0 0 14px 4px rgba(242,169,0,.6);pointer-events:none}
-.mecha .ayuda{font-size:12px;color:var(--tinta-suave);margin-top:4px;display:flex;justify-content:space-between;gap:10px}
-.mecha .ayuda a{color:var(--azulejo)}
-
-/* leyenda del mapa */
-.leyenda{background:#fff;padding:10px 12px;border-radius:12px;box-shadow:0 2px 10px rgba(27,42,65,.15);font-size:13px;line-height:1.7}
-.leyenda i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.leyenda .punto{width:10px;height:10px;border-radius:50%;margin:0 8px 0 6px}
-.leaflet-tooltip{font:13px "Atkinson Hyperlegible",sans-serif}
-.leaflet-popup-content{font:14px/1.45 "Atkinson Hyperlegible",sans-serif;margin:12px 14px}
-.leaflet-popup-content h3{font-size:16px;margin-bottom:4px}
-.pin-salida{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--huerta);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.pin-num{width:26px;height:26px;border-radius:50%;background:var(--azulejo);color:#fff;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);font-size:13px}
+/* mapa */
+.leyenda{background:rgba(255,255,255,.95);padding:12px 14px;border-radius:12px;box-shadow:0 2px 12px rgba(27,42,65,.16);font-size:14px;line-height:2}
+.leyenda .l-cinta{display:inline-block;width:30px;height:8px;margin-right:8px;vertical-align:middle;background:repeating-linear-gradient(90deg,var(--rojo) 0 7px,#fff 7px 12px);border:1px solid var(--rojo)}
+.leyenda .l-puede{display:inline-block;width:30px;height:0;border-top:4px dotted var(--naranja);margin-right:8px;vertical-align:middle}
+.leyenda .l-punto{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 17px 0 9px;vertical-align:middle;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.15)}
+.pin-salida{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--verde);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pin-num{width:24px;height:24px;background:#000;color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 
 @media (max-width: 860px){
-  :root{--mecha:112px}
-  .app{grid-template-columns:1fr;grid-template-rows:52vh var(--mecha) auto;height:auto;min-height:100dvh}
-  #mapa{grid-column:1;grid-row:1;height:52vh}
-  .mecha{grid-column:1;grid-row:2;padding:8px 10px}
-  .panel{grid-column:1;grid-row:3;border-right:0;border-top:1px solid var(--linea)}
-  .vista{overflow:visible}
-  .dias{font-size:11px}
+  .app{display:flex;flex-direction:column;height:auto}
+  .panel{display:contents}
+  .cab{order:1;background:var(--blanco)} #cuando{order:2;background:var(--blanco)} .resumen{order:3}
+  .mapa-wrap{order:4;height:60vh;flex:none}
+  .acciones{order:5;background:var(--blanco);padding-top:12px} .vista{order:6;background:var(--blanco)} .pie{order:7;background:var(--blanco)}
+  .dia b{font-size:17px} .dia span{font-size:10.5px}
 }
-@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* barra superior común */
+.barra{position:sticky;top:0;z-index:1000;height:var(--barra);display:flex;align-items:center;gap:18px;padding:0 20px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;color:var(--tinta);text-decoration:none}
+.logo svg{width:26px;height:26px}
+.barra nav{display:flex;gap:4px;margin-left:8px}
+.barra nav a{color:var(--suave);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:15px}
+.barra nav a:hover{background:var(--papel);color:var(--tinta)}
+.idioma{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--suave)}
+.idioma select{border:1px solid var(--linea);border-radius:10px;padding:6px 8px;background:#fff;font-size:15px}
+
+/* portada */
+.hero{--mx:0;--my:0;--s:0;position:relative;height:calc(100dvh - var(--barra));min-height:560px;overflow:hidden;isolation:isolate;color:#fff;
+  perspective:1200px}
+.cielo{position:absolute;inset:0;z-index:-3;transition:background 1.2s ease;background:var(--g)}
+.hero[data-escena="bienvenida"]{--g:linear-gradient(180deg,#2B1B3D 0%,#8E3B62 38%,#E9805A 70%,#FFD5A1 100%);--c1:#3A2140;--c2:#4A2442;--c3:#2A1426;--nube:#FFE2D0}
+.hero[data-escena="mascleta"]{--g:linear-gradient(180deg,#7FA3C9 0%,#C9C7CF 45%,#F0D7BD 80%,#F7E6D2 100%);--c1:#8C95A6;--c2:#5E6A7E;--c3:#38404F;--nube:#EFEDEA}
+.hero[data-escena="ofrenda"]{--g:linear-gradient(180deg,#5A2346 0%,#B94A72 40%,#F08C8F 72%,#FFD1B0 100%);--c1:#6B2A4E;--c2:#55203E;--c3:#3A1129;--nube:#FFE3E6}
+.hero[data-escena="nit"]{--g:linear-gradient(180deg,#03050F 0%,#0E1533 45%,#22224A 78%,#3D2A55 100%);--c1:#1A1F3D;--c2:#12162C;--c3:#07090F;--nube:#5D5A88}
+.hero[data-escena="crema"]{--g:linear-gradient(180deg,#0B0405 0%,#3A0E08 40%,#A3300F 74%,#F0761E 100%);--c1:#3A120C;--c2:#24090A;--c3:#0C0303;--nube:#FFB27A}
+.capa{position:absolute;left:-4%;right:-4%;bottom:0;height:78%;pointer-events:none;will-change:transform;transition:color 1.2s ease}
+.capa svg{width:100%;height:100%;display:block}
+.sil{fill:currentColor;stroke:currentColor;stroke-width:0}
+.sil-luz{fill:rgba(255,255,255,.14)}
+.capa-lejos{z-index:-2;color:var(--c1);opacity:.75;transform:translate3d(calc(var(--mx)*-12px),calc(var(--my)*-6px + var(--s)*-40px),0) scale(calc(1 + var(--s)*.08))}
+.capa-medio{z-index:-1;color:var(--c2);transform:translate3d(calc(var(--mx)*-26px),calc(var(--my)*-10px + var(--s)*-20px),0) scale(calc(1 + var(--s)*.22))}
+.capa-cerca{z-index:2;color:var(--c3);height:62%;right:4%;transform:translate3d(calc(var(--mx)*-48px),calc(var(--my)*-14px),0) scale(calc(1 + var(--s)*.55));transform-origin:70% 100%}
+.foto{position:absolute;inset:0;z-index:-2;background:var(--img) var(--pos,60% 40%)/cover no-repeat;opacity:0;transition:opacity 1.2s ease;transform:scale(calc(1.04 + var(--s)*.12)) translate3d(calc(var(--mx)*-14px),calc(var(--my)*-8px),0)}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,4,2,.8) 0%,rgba(12,4,2,.45) 42%,rgba(12,4,2,0) 70%),linear-gradient(0deg,rgba(12,4,2,.45) 0%,rgba(12,4,2,0) 30%)}
+.foto[data-f="bienvenida"]{--img:url(img/bienvenida.jpg);--pos:65% 35%}
+.foto[data-f="mascleta"]{--img:url(img/mascleta.jpg);--pos:60% 40%}
+.foto[data-f="ofrenda"]{--img:url(img/ofrenda.jpg);--pos:70% 40%}
+.foto[data-f="nit"]{--img:url(img/nit.jpg);--pos:55% 40%}
+.foto[data-f="crema"]{--img:url(img/crema.jpg);--pos:60% 40%}
+.hero[data-escena="bienvenida"] .foto[data-f="bienvenida"],.hero[data-escena="mascleta"] .foto[data-f="mascleta"],.hero[data-escena="ofrenda"] .foto[data-f="ofrenda"],.hero[data-escena="nit"] .foto[data-f="nit"],.hero[data-escena="crema"] .foto[data-f="crema"]{opacity:1}
+.capa,.nubes{display:none}
+.credito{position:absolute;z-index:6;left:clamp(20px,5vw,72px);bottom:16px;font-size:11.5px;color:rgba(255,255,255,.7)}
+@media (max-width: 860px){
+  .foto{--pos:50% 40%}
+  .foto[data-f="bienvenida"]{--img:url(img/bienvenida-movil.jpg)}
+  .foto[data-f="mascleta"]{--img:url(img/mascleta-movil.jpg)}
+  .foto[data-f="ofrenda"]{--img:url(img/ofrenda-movil.jpg)}
+  .foto[data-f="nit"]{--img:url(img/nit-movil.jpg)}
+  .foto[data-f="crema"]{--img:url(img/crema-movil.jpg);--pos:68% 40%}
+  .foto::after{background:linear-gradient(0deg,rgba(12,4,2,.85) 0%,rgba(12,4,2,.4) 55%,rgba(12,4,2,.15) 100%)}
+}
+#particulas{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+.nubes{position:absolute;left:-10%;right:-10%;bottom:-6%;height:42%;z-index:3;pointer-events:none;
+  transform:translate3d(calc(var(--mx)*-60px),calc(var(--s)*-60px),0)}
+.nube{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--nube),transparent);opacity:.85;filter:blur(8px);transition:background 1.2s ease;animation:deriva 26s linear infinite alternate}
+.nube:nth-child(1){left:-5%;bottom:-20%;width:46%;height:90%}
+.nube:nth-child(2){left:22%;bottom:-35%;width:40%;height:80%;animation-duration:32s}
+.nube:nth-child(3){left:50%;bottom:-25%;width:44%;height:95%;animation-duration:22s}
+.nube:nth-child(4){left:75%;bottom:-30%;width:40%;height:85%;animation-duration:30s}
+@keyframes deriva{to{transform:translateX(6%)}}
+.velo{position:absolute;inset:auto 0 0 0;height:22%;z-index:4;background:linear-gradient(transparent,var(--papel));pointer-events:none}
+
+.hero-texto{position:absolute;z-index:5;left:clamp(20px,5vw,72px);top:clamp(32px,9vh,96px);max-width:min(980px,80vw);
+  transform:translate3d(0,calc(var(--s)*-80px),0);opacity:calc(1 - var(--s)*1.4)}
+.hero-texto h1{font-size:clamp(44px,7.4vw,116px);font-weight:800;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin:0}
+.pal{display:inline-block;padding-bottom:.06em;background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(0,0,0,.18));animation:sube .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+@keyframes sube{from{opacity:0;transform:translateY(35%)}to{opacity:1;transform:none}}
+.hero-texto p{font-size:clamp(16px,1.6vw,20px);max-width:560px;margin:18px 0 0;padding-left:14px;border-left:3px solid rgba(255,255,255,.7);text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.lema{display:inline-block;margin-bottom:14px;font-size:14px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta{border:0;border-radius:14px;padding:14px 20px;font-weight:700;font-size:16px;cursor:pointer}
+.cta.uno{background:#fff;color:var(--tinta)}
+.cta.dos{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.cta:hover{transform:translateY(-1px)}
+
+.escenas{position:absolute;z-index:6;right:clamp(14px,3vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.esc{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;
+  display:grid;place-items:center;backdrop-filter:blur(6px);transition:transform .3s,background .3s}
+.esc svg{width:28px;height:28px}
+.esc[aria-pressed="true"]{width:72px;height:72px;background:#fff;color:var(--tinta);border-color:#fff;transform:translateX(-8px)}
+.bajar{position:absolute;z-index:6;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--tinta);font-size:13px;text-decoration:none}
+.bajar svg{width:22px;height:22px;animation:bota 1.8s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(5px)}}
+
+@media (max-width: 860px){
+  .barra nav{display:none}
+  .hero{height:82dvh;min-height:520px}
+  .escenas{top:auto;bottom:90px;right:50%;transform:translateX(50%);flex-direction:row}
+  .esc{width:44px;height:44px} .esc[aria-pressed="true"]{width:54px;height:54px;transform:none}
+  .esc svg{width:22px;height:22px}
+  .hero-texto{max-width:92vw}
+  .capa{height:60%} .capa-cerca{height:44%}
+}
+@media (prefers-reduced-motion: reduce){.pal,.nube,.bajar svg{animation:none}}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="panel" aria-label="Información de la hora elegida">
-    <div class="marca">
-      <h1>FallesFlow 2027<span>Qué calles estarán cortadas en la semana grande de Fallas, hora a hora, y cómo moverte a pie para ver fallas.</span></h1>
-    </div>
-    <div class="momento" aria-live="polite">
-      <div class="cuando" id="cuando">Jueves 18, 14:00</div>
-      <div class="acto" id="acto">Mascletà en la Plaza del Ayuntamiento</div>
-      <div class="cifra"><b id="ncortes">0</b><span>calles principales cortadas previstas</span></div>
-    </div>
-    <div class="pestanas" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="v-calles" id="t-calles">Calles cortadas</button>
-      <button role="tab" aria-selected="false" aria-controls="v-zonas" id="t-zonas">Zonas</button>
-      <button role="tab" aria-selected="false" aria-controls="v-ruta" id="t-ruta">Ruta de fallas</button>
-    </div>
+<header class="barra">
+  <a class="logo" href="#hero"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#E0301E" d="M24 44c-9 0-14-7-12-15 2-7 8-9 7-17 7 4 11 10 10 16 2-2 4-5 4-8 5 5 6 10 5 15-1 6-6 9-14 9z"/><path fill="#F08A00" d="M24 40c-4 0-6-3-5-7 1-3 4-4 3-8 4 2 5 5 5 8 1-1 2-2 2-4 2 2 3 5 2 7-1 3-3 4-7 4z"/></svg>FallesFlow</a>
+  <nav aria-label="Secciones"><a href="#app" data-t="ctaCalles">Calles cortadas</a></nav>
+  <label class="idioma"><span aria-hidden="true">🌐</span><span class="sr" style="position:absolute;left:-9999px">Idioma / Language</span><select id="idioma"></select></label>
+</header>
 
-    <section class="vista" id="v-calles" role="tabpanel" aria-labelledby="t-calles">
-      <div id="consejos"></div>
-      <p class="nota">Calles con más probabilidad de estar cortadas a esta hora. Pulsa una para verla en el mapa.</p>
-      <ul class="lista" id="lista-calles"></ul>
+<section class="hero" id="hero" data-escena="bienvenida" aria-label="FallesFlow 2027">
+  <div class="cielo"></div>
+  <div class="foto" data-f="bienvenida" aria-hidden="true"></div>
+  <div class="foto" data-f="mascleta" aria-hidden="true"></div>
+  <div class="foto" data-f="ofrenda" aria-hidden="true"></div>
+  <div class="foto" data-f="nit" aria-hidden="true"></div>
+  <div class="foto" data-f="crema" aria-hidden="true"></div>
+  <div class="capa capa-lejos"></div>
+  <div class="capa capa-medio"></div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+  <div class="capa capa-cerca"></div>
+  <div class="nubes" aria-hidden="true"><div class="nube"></div><div class="nube"></div><div class="nube"></div><div class="nube"></div></div>
+  <div class="velo"></div>
+  <div class="hero-texto">
+    <span class="lema" id="lema"></span>
+    <h1 id="hero-titulo"></h1>
+    <p id="hero-sub"></p>
+    <div class="ctas"><button type="button" class="cta uno" id="cta-calles"></button><button type="button" class="cta dos" id="cta-ruta"></button></div>
+  </div>
+  <div class="escenas" id="escenas"></div>
+  <span class="credito" id="credito"></span>
+  <a class="bajar" href="#app"><span id="bajar-txt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<div class="app" id="app">
+  <aside class="panel">
+    <header class="cab">
+      <h1 data-t="h1"></h1>
+      <p data-t="sub"></p>
+    </header>
+    <section class="bloque" id="cuando">
+      <h2 data-t="queDia"></h2>
+      <div class="dias" id="dias"></div>
+      <div class="momentos" id="momentos"></div>
+      <div class="hora-fina">
+        <label for="hora" data-t="horaExacta"></label>
+        <input type="range" id="hora" min="0" max="23" value="14">
+        <output id="hora-txt" for="hora">14:00</output>
+      </div>
     </section>
-
-    <section class="vista" id="v-zonas" role="tabpanel" aria-labelledby="t-zonas" hidden>
-      <p class="nota">Presión prevista por zona: porcentaje de sus calles principales que estarán cortadas. Cuanto más alto, más gente a pie y más difícil moverse.</p>
-      <div id="lista-zonas"></div>
+    <section class="resumen" aria-live="polite">
+      <div class="acto" id="acto"></div>
+      <div class="grande"><b id="n">0</b><span><span class="cinta" aria-hidden="true"></span><br><span data-t="callesCortadas"></span></span></div>
+      <div class="frase" id="frase"></div>
     </section>
-
-    <section class="vista" id="v-ruta" role="tabpanel" aria-labelledby="t-ruta" hidden>
-      <p>Te propongo un recorrido a pie por fallas, empezando a la hora elegida en la línea de tiempo.</p>
-      <form class="ruta" id="form-ruta">
-        <label>Punto de salida</label>
-        <div class="fila">
-          <button type="button" class="btn secundario" id="b-mapa">Marcar en el mapa</button>
-          <button type="button" class="btn secundario" id="b-gps">Mi ubicación</button>
+    <nav class="acciones" role="tablist">
+      <button class="accion" role="tab" aria-selected="true" aria-controls="v-calles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span></span></button>
+      <button class="accion" role="tab" aria-selected="false" aria-controls="v-mi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span></span></button>
+      <button class="accion" role="tab" aria-selected="false" aria-controls="v-ruta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/></svg><span></span></button>
+    </nav>
+    <section class="vista" id="v-calles" role="tabpanel">
+      <h2 data-t="zonas"></h2>
+      <div class="zonas" id="zonas"></div>
+      <h2 style="margin-top:18px" data-t="callesPrincipales"></h2>
+      <ul class="calles" id="calles"></ul>
+    </section>
+    <section class="vista" id="v-mi" role="tabpanel" hidden>
+      <div class="buscar">
+        <label for="q" style="display:block;font-weight:700;margin-bottom:6px" data-t="miLabel"></label>
+        <input id="q" list="lista-calles" data-tp="miPh" autocomplete="off">
+        <datalist id="lista-calles"></datalist>
+      </div>
+      <div id="respuesta"></div>
+    </section>
+    <section class="vista" id="v-ruta" role="tabpanel" hidden>
+      <div class="paso">
+        <h3 data-t="paso1"></h3>
+        <div class="opciones">
+          <button type="button" class="op" id="b-gps" data-t="gps"></button>
+          <button type="button" class="op" id="b-mapa" data-t="tocarMapa"></button>
         </div>
-        <div class="salida" id="salida-txt">Todavía no has elegido punto de salida.</div>
-        <div class="fila">
-          <div>
-            <label for="seccion">Fallas</label>
-            <select id="seccion">
-              <option value="E">Sección Especial</option>
-              <option value="E1" selected>Especial y Primera</option>
-              <option value="ALL">Todas</option>
-            </select>
-          </div>
-          <div>
-            <label for="nfallas">Cuántas</label>
-            <input type="number" id="nfallas" min="2" max="10" value="5">
-          </div>
-        </div>
-        <label class="chk"><input type="checkbox" id="evitar" checked> Evitar las zonas con más presión</label>
-        <button type="submit" class="btn primario" id="b-ruta" disabled>Calcular ruta</button>
-      </form>
+        <div class="estado-salida" id="salida-txt"></div>
+      </div>
+      <div class="paso"><h3 data-t="paso2"></h3><div class="opciones" id="op-seccion"></div></div>
+      <div class="paso"><h3 data-t="paso3"></h3><div class="opciones" id="op-n"></div></div>
+      <button class="btn" id="b-ruta" disabled data-t="hazRuta"></button>
       <div id="resultado-ruta"></div>
     </section>
+    <footer class="pie"><span data-t="pie"></span> <a href="https://github.com/aromerorausell-sys/fallesflow" target="_blank" rel="noopener" data-t="comoFunciona"></a></footer>
   </aside>
-
-  <div id="mapa" role="application" aria-label="Mapa de Valencia con calles cortadas y fallas"></div>
-
-  <div class="mecha">
-    <div class="dias" id="dias"></div>
-    <div class="pista">
-      <div id="barras" aria-hidden="true"></div>
-      <input type="range" id="hora" min="0" max="119" step="1" value="86" aria-label="Hora de la semana grande">
-      <div class="chispa" id="chispa"></div>
-    </div>
-    <div class="ayuda"><span>Arrastra la mecha o usa las flechas para cambiar la hora. Altura de cada barra = calles cortadas previstas.</span>
-      <a href="https://github.com/aromerorausell-sys/fallesflow" target="_blank" rel="noopener">Cómo funciona</a></div>
+  <div class="mapa-wrap">
+    <div id="mapa" aria-label="Mapa"></div>
+    <div class="leyenda" id="leyenda"></div>
+    <button type="button" class="btn-3d" id="btn-3d" aria-label="2D / 3D">2D</button>
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script>
-"use strict";
-const INICIO = new Date(2027, 2, 15, 0, 0);
-const DIAS = ["Lunes 15", "Martes 16", "Miércoles 17", "Jueves 18", "Viernes 19"];
-const DIAS_CORTO = ["Lun 15", "Mar 16", "Mié 17", "Jue 18", "Vie 19"];
-const SECCION = {E: "Especial", FC: "Fuera de concurso"};
-const nombreSeccion = s => SECCION[s] || (s ? `${s[0]}ª ${s.slice(1)}` : "");
-
-function acto(dia, h) { // dia = 15..19
-  const a = [];
-  if (h === 14 || h === 13) a.push("Mascletà en la Plaza del Ayuntamiento");
-  if (dia === 15 && h >= 20) a.push("Plantà de las fallas");
-  if (dia === 16 && h <= 8) a.push("Plantà de las fallas");
-  if ((dia === 17 || dia === 18) && h >= 15) a.push("Ofrenda de flores");
-  if ((dia === 18 || dia === 19) && h <= 1) a.push(dia === 19 ? "Nit del Foc y final de la Ofrenda" : "Final de la Ofrenda");
-  if ([16, 17, 18].includes(dia) && h === 0) a.push("Castillo de fuegos");
-  if (dia === 19 && h === 19) a.push("Cabalgata del Fuego");
-  if (dia === 19 && h >= 20) a.push("Cremà");
-  return a.length ? a.join(" · ") : "Sin acto central a esta hora";
-}
-function etiqueta(i) {
-  const d = Math.floor(i / 24), h = i % 24;
-  return {dia: 15 + d, h, texto: `${DIAS[d]}, ${String(h).padStart(2, "0")}:00`};
-}
-function dist(a, b) { // metros, [lat,lon]
-  const R = 6371000, r = Math.PI / 180;
-  const dp = (b[0] - a[0]) * r, dl = (b[1] - a[1]) * r;
-  const x = Math.sin(dp / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dl / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(x));
-}
-function color(p) {
-  if (p >= 70) return {c: "#E8431C", w: 6, o: .95};
-  if (p >= 40) return {c: "#F2A900", w: 5, o: .9};
-  if (p >= 15) return {c: "#F7D27A", w: 3, o: .85};
-  return {c: "#8D99AB", w: 2, o: .35};
-}
-
-let TRAMOS, PRED, FALLAS, capaTramos, capaFallas, capaRuta, marcaSalida, salida = null, eligiendoSalida = false;
-let hora = 86;
-const mapa = L.map("mapa", {zoomControl: true, preferCanvas: true}).setView([39.4699, -0.3763], 14);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  maxZoom: 19, subdomains: "abcd",
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Datos: Ajuntament de València (CC-BY 4.0)'
-}).addTo(mapa);
-
-const leyenda = L.control({position: "bottomright"});
-leyenda.onAdd = () => {
-  const d = L.DomUtil.create("div", "leyenda");
-  d.innerHTML = `<div><i style="background:#E8431C"></i>Cortada casi seguro (70 %+)</div>
-    <div><i style="background:#F2A900"></i>Probable (40-69 %)</div>
-    <div><i style="background:#F7D27A"></i>Posible (15-39 %)</div>
-    <div><i style="background:#8D99AB;opacity:.6"></i>Abierta</div>
-    <div><span class="punto" style="display:inline-block;background:#1B2A41"></span>Falla Especial</div>
-    <div><span class="punto" style="display:inline-block;background:#fff;border:2px solid #1B2A41;width:8px;height:8px"></span>Otras fallas</div>`;
-  return d;
-};
-leyenda.addTo(mapa);
-
-Promise.all(["data/tramos.geojson", "data/prediccion_2027.json", "data/fallas.geojson"].map(u => fetch(u).then(r => {
-  if (!r.ok) throw new Error(u); return r.json();
-}))).then(([t, p, f]) => {
-  TRAMOS = t; PRED = p; FALLAS = f;
-  // punto medio de cada tramo (para presión cerca de cada falla)
-  TRAMOS.features.forEach(ft => {
-    const c = ft.geometry.coordinates, m = c[Math.floor(c.length / 2)];
-    ft.properties.medio = [m[1], m[0]];
-  });
-  iniciar();
-}).catch(e => {
-  document.getElementById("lista-calles").innerHTML = `<li>No se han podido cargar los datos (${e.message}). Recarga la página.</li>`;
-});
-
-function prob(id, i) { const a = PRED.prob[id]; return a ? a[i] : 0; }
-
-function iniciar() {
-  capaTramos = L.geoJSON(TRAMOS, {
-    style: f => { const s = color(prob(f.properties.id, hora)); return {color: s.c, weight: s.w, opacity: s.o, lineCap: "round"}; },
-    onEachFeature: (f, l) => l.bindTooltip(() => `<b>${f.properties.nombre}</b><br>${prob(f.properties.id, hora)} % de probabilidad de corte`, {sticky: true})
-  }).addTo(mapa);
-
-  capaFallas = L.geoJSON(FALLAS, {
-    pointToLayer: (f, ll) => {
-      const esp = f.properties.seccion === "E";
-      return L.circleMarker(ll, {radius: esp ? 7 : 4.5, color: "#1B2A41", weight: 2, fillColor: esp ? "#1B2A41" : "#fff", fillOpacity: 1});
-    },
-    onEachFeature: (f, l) => {
-      const p = f.properties;
-      l.bindPopup(`<h3>${p.nombre}</h3>Sección ${nombreSeccion(p.seccion)}${p.lema ? `<br>Lema 2026: «${p.lema}»` : ""}${p.artista ? `<br>Artista: ${p.artista}` : ""}`);
-    }
-  }).addTo(mapa);
-
-  // mecha
-  const totales = [];
-  for (let i = 0; i < PRED.horas; i++) {
-    let s = 0; for (const id in PRED.prob) s += PRED.prob[id][i];
-    totales.push(s / 100);
-  }
-  const max = Math.max(...totales);
-  document.getElementById("barras").innerHTML = totales.map((v, i) =>
-    `<i style="height:${Math.max(3, v / max * 100)}%" class="${i % 24 === 0 && i ? "dia" : ""}" data-i="${i}"></i>`).join("");
-  window.TOTALES = totales;
-  document.getElementById("dias").innerHTML = DIAS_CORTO.map((d, k) => {
-    const acto = ["Plantà", "", "Ofrenda", "Nit del Foc", "Cremà"][k];
-    return `<button type="button" data-i="${k * 24 + 14}"><b>${d}</b>${acto ? " · " + acto : ""}</button>`;
-  }).join("");
-  document.querySelectorAll("#dias button").forEach(b => b.addEventListener("click", () => fijarHora(+b.dataset.i)));
-  const rango = document.getElementById("hora");
-  rango.addEventListener("input", () => fijarHora(+rango.value));
-
-  // pestañas
-  document.querySelectorAll(".pestanas button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".pestanas button").forEach(x => x.setAttribute("aria-selected", x === b));
-    document.querySelectorAll(".vista").forEach(v => v.hidden = v.id !== b.getAttribute("aria-controls"));
-  }));
-
-  // ruta
-  document.getElementById("b-mapa").addEventListener("click", () => {
-    eligiendoSalida = true; mapa.getContainer().style.cursor = "crosshair";
-    document.getElementById("salida-txt").textContent = "Pulsa en el mapa el punto desde donde sales.";
-  });
-  mapa.on("click", e => { if (eligiendoSalida) { ponerSalida([e.latlng.lat, e.latlng.lng], "Punto marcado en el mapa"); } });
-  document.getElementById("b-gps").addEventListener("click", () => {
-    if (!navigator.geolocation) return (document.getElementById("salida-txt").textContent = "Tu navegador no permite usar la ubicación. Marca el punto en el mapa.");
-    navigator.geolocation.getCurrentPosition(
-      p => ponerSalida([p.coords.latitude, p.coords.longitude], "Tu ubicación"),
-      () => document.getElementById("salida-txt").textContent = "No se ha podido obtener tu ubicación. Marca el punto en el mapa.");
-  });
-  document.getElementById("form-ruta").addEventListener("submit", e => { e.preventDefault(); calcularRuta(); });
-
-  fijarHora(hora);
-}
-
-function ponerSalida(ll, texto) {
-  eligiendoSalida = false; mapa.getContainer().style.cursor = "";
-  salida = ll;
-  if (marcaSalida) mapa.removeLayer(marcaSalida);
-  marcaSalida = L.marker(ll, {icon: L.divIcon({className: "", html: '<div class="pin-salida"></div>', iconSize: [22, 22], iconAnchor: [11, 22]})}).addTo(mapa);
-  document.getElementById("salida-txt").textContent = `Salida: ${texto}.`;
-  document.getElementById("b-ruta").disabled = false;
-}
-
-function fijarHora(i) {
-  hora = Math.max(0, Math.min(PRED.horas - 1, i));
-  document.getElementById("hora").value = hora;
-  document.getElementById("chispa").style.left = `${(hora + .5) / PRED.horas * 100}%`;
-  document.querySelectorAll("#barras i").forEach((b, k) => b.classList.toggle("on", k === hora));
-  const e = etiqueta(hora);
-  document.getElementById("cuando").textContent = e.texto;
-  document.getElementById("acto").textContent = acto(e.dia, e.h);
-  document.getElementById("ncortes").textContent = Math.round(window.TOTALES[hora]);
-  capaTramos.setStyle(f => { const s = color(prob(f.properties.id, hora)); return {color: s.c, weight: s.w, opacity: s.o}; });
-  pintarCalles(); pintarZonas();
-}
-
-function pintarCalles() {
-  const fs = TRAMOS.features.map(f => ({f, p: prob(f.properties.id, hora)})).filter(x => x.p >= 40)
-    .sort((a, b) => b.p - a.p).slice(0, 25);
-  const ul = document.getElementById("lista-calles");
-  ul.innerHTML = fs.length ? fs.map(({f, p}) => `<li tabindex="0" data-id="${f.properties.id}">
-      <span class="pct ${p >= 70 ? "alto" : "medio"}">${p}%</span>
-      <span class="calle">${f.properties.nombre}<small>${f.properties.zona}${f.properties.habitual >= .3 ? " · también suele estar cortada fuera de Fallas" : ""}</small></span></li>`).join("")
-    : `<li style="cursor:default;grid-template-columns:1fr">A esta hora no se espera ningún corte importante en las calles principales.</li>`;
-  ul.querySelectorAll("li[data-id]").forEach(li => {
-    const ir = () => { const capa = capaTramos.getLayers().find(l => l.feature.properties.id === li.dataset.id); if (capa) { mapa.fitBounds(capa.getBounds(), {maxZoom: 17}); capa.openTooltip(); } };
-    li.addEventListener("click", ir); li.addEventListener("keydown", e => { if (e.key === "Enter") ir(); });
-  });
-}
-
-function presionZonas(i) {
-  const z = {};
-  TRAMOS.features.forEach(f => {
-    const n = f.properties.zona; if (n === "Resto de la ciudad") return;
-    (z[n] = z[n] || []).push(prob(f.properties.id, i));
-  });
-  return Object.entries(z).map(([n, v]) => [n, Math.round(v.reduce((a, b) => a + b, 0) / v.length)]).sort((a, b) => b[1] - a[1]);
-}
-
-function pintarZonas() {
-  const z = presionZonas(hora);
-  document.getElementById("lista-zonas").innerHTML = z.map(([n, v]) => {
-    const c = v >= 60 ? "#E8431C" : v >= 30 ? "#F2A900" : "#2E8B6A";
-    return `<div class="zona"><span class="nombre">${n}</span><span class="pct" style="color:${c}">${v}%</span>
-      <span class="barra"><i style="width:${v}%;background:${c}"></i></span></div>`;
-  }).join("");
-  const altas = z.filter(x => x[1] >= 50).map(x => x[0]);
-  const tranq = z.filter(x => x[1] < 15).map(x => x[0]);
-  const top = TRAMOS.features.map(f => ({n: f.properties.nombre.split(" (")[0], p: prob(f.properties.id, hora)})).filter(x => x.p >= 70);
-  const calles = [...new Set(top.map(x => x.n))].slice(0, 3);
-  let html = "";
-  if (altas.length) html += `<div class="consejo aviso">Evita en coche ${altas.join(" y ")}${calles.length ? `: se prevén cortadas ${calles.join(", ")}` : ""}.</div>`;
-  if (tranq.length) html += `<div class="consejo">Mejor para moverte: ${tranq.slice(0, 2).join(" y ")}, con pocos cortes previstos.</div>`;
-  document.getElementById("consejos").innerHTML = html;
-}
-
-// presión cerca de un punto: máxima probabilidad de corte de las calles a menos de 350 m
-function presion(ll, i) {
-  let m = 0;
-  for (const f of TRAMOS.features) if (dist(ll, f.properties.medio) < 350) m = Math.max(m, prob(f.properties.id, i));
-  return m;
-}
-
-async function calcularRuta() {
-  if (!salida) return;
-  const sec = document.getElementById("seccion").value;
-  const n = Math.max(2, Math.min(10, +document.getElementById("nfallas").value || 5));
-  const evitar = document.getElementById("evitar").checked;
-  const res = document.getElementById("resultado-ruta");
-  let cand = FALLAS.features.filter(f => sec === "ALL" ? true : sec === "E" ? f.properties.seccion === "E" : ["E", "1A", "1B"].includes(f.properties.seccion))
-    .map(f => ({f, ll: [f.geometry.coordinates[1], f.geometry.coordinates[0]]}))
-    .filter(c => dist(salida, c.ll) < 4000);
-  if (cand.length < n) {
-    res.innerHTML = `<p class="consejo aviso">Solo hay ${cand.length} fallas de esa selección a menos de 4 km. Elige "Todas" o una salida más céntrica.</p>`;
-    if (!cand.length) return;
-  }
-  // voraz: siguiente falla = la de menor coste (distancia a pie x penalización por presión a la hora de llegada)
-  const VEL = 75, PARADA = 12; // m/min a pie, minutos en cada falla
-  let pos = salida, t = 0, ruta = [];
-  while (ruta.length < Math.min(n, cand.length)) {
-    let mejor = null;
-    for (const c of cand) {
-      if (ruta.includes(c)) continue;
-      const d = dist(pos, c.ll) * 1.3, llegada = t + d / VEL;
-      const ih = Math.min(PRED.horas - 1, hora + Math.floor(llegada / 60));
-      const pr = presion(c.ll, ih);
-      const coste = d * (1 + (evitar ? 2.5 : 0) * pr / 100);
-      if (!mejor || coste < mejor.coste) mejor = {c, coste, d, llegada, pr};
-    }
-    mejor.c.llegada = mejor.llegada; mejor.c.pr = mejor.pr; mejor.c.d = mejor.d;
-    ruta.push(mejor.c); pos = mejor.c.ll; t = mejor.llegada + PARADA;
-  }
-  if (capaRuta) mapa.removeLayer(capaRuta);
-  capaRuta = L.layerGroup().addTo(mapa);
-  const puntos = [salida, ...ruta.map(r => r.ll)];
-  let linea = null, metros = ruta.reduce((a, r) => a + r.d, 0), aviso = "";
-  try { // camino a pie por calles (servidor público de rutas de OpenStreetMap)
-    const coords = puntos.map(p => `${p[1].toFixed(5)},${p[0].toFixed(5)}`).join(";");
-    const r = await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${coords}?overview=full&geometries=geojson`);
-    const j = await r.json();
-    if (j.code === "Ok") { linea = j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]); metros = j.routes[0].distance; }
-  } catch (e) { /* sin conexión al servidor de rutas: se dibuja en línea recta */ }
-  if (!linea) { linea = puntos; aviso = `<p class="nota">No se ha podido calcular el camino calle por calle; se muestra el orden en línea recta.</p>`; }
-  L.polyline(linea, {color: "#1D5FA8", weight: 5, opacity: .9, dashArray: aviso ? "8 8" : null}).addTo(capaRuta);
-  ruta.forEach((r, k) => L.marker(r.ll, {icon: L.divIcon({className: "", html: `<div class="pin-num">${k + 1}</div>`, iconSize: [26, 26], iconAnchor: [13, 13]})})
-    .bindPopup(`<h3>${r.f.properties.nombre}</h3>Sección ${nombreSeccion(r.f.properties.seccion)}`).addTo(capaRuta));
-  mapa.fitBounds(L.latLngBounds(linea).pad(.15));
-  const t0 = new Date(INICIO.getTime() + hora * 3600e3);
-  const hh = m => { const d = new Date(t0.getTime() + m * 60e3); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
-  const totalMin = Math.round(metros / VEL + PARADA * ruta.length);
-  res.innerHTML = `<div class="resumen-ruta"><b>${(metros / 1000).toFixed(1)} km a pie</b> · unas ${Math.floor(totalMin / 60)} h ${totalMin % 60} min con ${PARADA} min en cada falla</div>
-    <ol class="itinerario">${ruta.map(r => `<li><b>${r.f.properties.nombre}</b><span>Llegada sobre las ${hh(r.llegada)} · Sección ${nombreSeccion(r.f.properties.seccion)} · ${r.pr >= 60 ? "zona con mucha presión" : r.pr >= 30 ? "presión media" : "zona tranquila"}</span></li>`).join("")}</ol>${aviso}
-    <p class="nota">La presión se estima con las calles principales cortadas cerca de cada falla. Las calles interiores no tienen datos.</p>`;
-}
-</script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script src="js/hero.js"></script>
 </body>
 </html>

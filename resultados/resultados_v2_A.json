@@ -1,0 +1,58 @@
+{
+ "A_semana_grande_2023": {
+  "v1_limpio": {
+   "error_ciudad_%": 31.5,
+   "base_ciudad_%": 38.9,
+   "error_centro_%": 46.4,
+   "base_centro_%": 74.3
+  },
+  "v2": {
+   "error_ciudad_%": 32.1,
+   "base_ciudad_%": 38.9,
+   "error_centro_%": 47.8,
+   "base_centro_%": 74.3
+  }
+ },
+ "importancia_v2": [
+  [
+   "perfil_normal",
+   0.4379
+  ],
+  [
+   "dist_plaza",
+   0.1572
+  ],
+  [
+   "hora",
+   0.1065
+  ],
+  [
+   "dist_virgen",
+   0.1035
+  ],
+  [
+   "longitude",
+   0.0857
+  ],
+  [
+   "dist_alameda",
+   0.0831
+  ],
+  [
+   "latitude",
+   0.0662
+  ],
+  [
+   "tipo_dia",
+   0.0279
+  ],
+  [
+   "d_semana_grande_plaza",
+   0.0239
+  ],
+  [
+   "dia_semana",
+   0.0214
+  ]
+ ]
+}

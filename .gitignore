@@ -1,0 +1,11 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# datos: se descargan con scripts/descargar_datos.sh
+data/espires_VLC2/
+data/gva_air_quality/
+data/raw/
+data/.cache/
+data/*.parquet
+resultados/*.parquet

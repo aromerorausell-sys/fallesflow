@@ -1,0 +1,16 @@
+{
+ "B_fallas_2024": {
+  "v1_limpio": {
+   "error_ciudad_%": 23.5,
+   "base_ciudad_%": 23.4,
+   "error_centro_%": 24.5,
+   "base_centro_%": 24.9
+  },
+  "v2": {
+   "error_ciudad_%": 23.6,
+   "base_ciudad_%": 23.4,
+   "error_centro_%": 24.9,
+   "base_centro_%": 24.9
+  }
+ }
+}

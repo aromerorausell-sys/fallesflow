@@ -1,0 +1,125 @@
+anyo,fecha,dia_semana,hora_inicio,hora_fin,evento,zona,lat,lon,intensidad_esperada,festivo,nota
+2023,2023-02-26,domingo,19:30,21:00,Crida,Torres de Serranos,39.4791,-0.3762,2,0,horario aproximado; verificar con programa oficial
+2023,2023-03-01,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-02,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-03,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-04,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-05,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-06,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-07,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-08,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-09,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-10,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-11,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-12,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-13,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-14,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-15,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-16,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-17,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-18,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-19,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2023,2023-03-15,miercoles,20:00,08:00,Plantà,Toda la ciudad,39.4699,-0.3763,2,0,horario aproximado; verificar con programa oficial
+2023,2023-03-15,miercoles,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2023,2023-03-16,jueves,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2023,2023-03-17,viernes,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2023,2023-03-17,viernes,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-18,sabado,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-18,sabado,23:59,00:30,Nit del Foc,Paseo de la Alameda (Monteolivete),39.4612,-0.36,3,0,horario aproximado; verificar con programa oficial
+2023,2023-03-19,domingo,19:00,20:30,Cabalgata del Fuego,Calle de la Paz -> Porta de la Mar,39.473,-0.3715,2,1,horario aproximado; verificar con programa oficial
+2023,2023-03-19,domingo,20:00,21:00,Cremà fallas infantiles,Toda la ciudad,39.4699,-0.3763,2,1,horario aproximado; verificar con programa oficial
+2023,2023-03-19,domingo,22:00,23:59,Cremà fallas grandes,Toda la ciudad,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2023,2023-03-19,domingo,23:00,23:59,Cremà falla del Ayuntamiento,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2024,2024-02-25,domingo,19:30,21:00,Crida,Torres de Serranos,39.4791,-0.3762,2,0,horario aproximado; verificar con programa oficial
+2024,2024-03-01,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-02,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-03,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-04,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-05,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-06,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-07,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-08,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-09,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-10,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-11,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-12,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-13,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-14,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-15,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-16,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-17,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-18,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-19,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2024,2024-03-15,viernes,20:00,08:00,Plantà,Toda la ciudad,39.4699,-0.3763,2,0,horario aproximado; verificar con programa oficial
+2024,2024-03-15,viernes,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2024,2024-03-16,sabado,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2024,2024-03-17,domingo,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2024,2024-03-17,domingo,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-18,lunes,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-18,lunes,23:59,00:30,Nit del Foc,Paseo de la Alameda (Monteolivete),39.4612,-0.36,3,0,horario aproximado; verificar con programa oficial
+2024,2024-03-19,martes,19:00,20:30,Cabalgata del Fuego,Calle de la Paz -> Porta de la Mar,39.473,-0.3715,2,1,horario aproximado; verificar con programa oficial
+2024,2024-03-19,martes,20:00,21:00,Cremà fallas infantiles,Toda la ciudad,39.4699,-0.3763,2,1,horario aproximado; verificar con programa oficial
+2024,2024-03-19,martes,22:00,23:59,Cremà fallas grandes,Toda la ciudad,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2024,2024-03-19,martes,23:00,23:59,Cremà falla del Ayuntamiento,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2025,2025-02-23,domingo,19:30,21:00,Crida,Torres de Serranos,39.4791,-0.3762,2,0,horario aproximado; verificar con programa oficial
+2025,2025-03-01,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-02,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-03,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-04,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-05,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-06,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-07,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-08,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-09,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-10,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-11,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-12,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-13,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-14,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-15,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-16,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-17,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-18,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-19,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2025,2025-03-15,sabado,20:00,08:00,Plantà,Toda la ciudad,39.4699,-0.3763,2,0,horario aproximado; verificar con programa oficial
+2025,2025-03-15,sabado,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2025,2025-03-16,domingo,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2025,2025-03-17,lunes,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,horario aproximado; verificar con programa oficial
+2025,2025-03-17,lunes,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-18,martes,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-18,martes,23:59,00:30,Nit del Foc,Paseo de la Alameda (Monteolivete),39.4612,-0.36,3,0,horario aproximado; verificar con programa oficial
+2025,2025-03-19,miercoles,19:00,20:30,Cabalgata del Fuego,Calle de la Paz -> Porta de la Mar,39.473,-0.3715,2,1,horario aproximado; verificar con programa oficial
+2025,2025-03-19,miercoles,20:00,21:00,Cremà fallas infantiles,Toda la ciudad,39.4699,-0.3763,2,1,horario aproximado; verificar con programa oficial
+2025,2025-03-19,miercoles,22:00,23:59,Cremà fallas grandes,Toda la ciudad,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2025,2025-03-19,miercoles,23:00,23:59,Cremà falla del Ayuntamiento,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,horario aproximado; verificar con programa oficial
+2027,2027-02-28,domingo,19:30,21:00,Crida,Torres de Serranos,39.4791,-0.3762,2,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-01,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-02,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-03,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-04,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-05,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-06,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-07,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-08,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-09,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-10,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-11,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-12,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-13,sabado,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-14,domingo,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-15,lunes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-16,martes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-17,miercoles,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-18,jueves,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-19,viernes,14:00,14:15,Mascletà,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-15,lunes,20:00,08:00,Plantà,Toda la ciudad,39.4699,-0.3763,2,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-15,lunes,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-16,martes,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-17,miercoles,23:59,00:30,Castillo de fuegos,Paseo de la Alameda (Monteolivete),39.4612,-0.36,2,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-17,miercoles,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-18,jueves,15:30,01:00,Ofrenda de flores,Calle de la Paz -> Plaza de la Virgen,39.475,-0.3745,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-18,jueves,23:59,00:30,Nit del Foc,Paseo de la Alameda (Monteolivete),39.4612,-0.36,3,0,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-19,viernes,19:00,20:30,Cabalgata del Fuego,Calle de la Paz -> Porta de la Mar,39.473,-0.3715,2,1,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-19,viernes,20:00,21:00,Cremà fallas infantiles,Toda la ciudad,39.4699,-0.3763,2,1,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-19,viernes,22:00,23:59,Cremà fallas grandes,Toda la ciudad,39.4699,-0.3763,3,1,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"
+2027,2027-03-19,viernes,23:00,23:59,Cremà falla del Ayuntamiento,Plaza del Ayuntamiento,39.4699,-0.3763,3,1,"2027: fechas confirmadas, horarios provisionales (programa oficial sale en enero)"

@@ -1,0 +1,90 @@
+{
+ "A_semana_grande_2023": {
+  "filas_test": 137955,
+  "MAE_modelo": 102.6,
+  "MAE_linea_base": 124.8,
+  "mejora_pct": 17.8,
+  "centro_MAE_modelo": 135.9,
+  "centro_MAE_base": 227.5,
+  "centro_mejora_pct": 40.3
+ },
+ "B_fallas_2024": {
+  "filas_test": 380919,
+  "MAE_modelo": 138.7,
+  "MAE_linea_base": 139.8,
+  "mejora_pct": 0.8,
+  "centro_MAE_modelo": 158.3,
+  "centro_MAE_base": 165.7,
+  "centro_mejora_pct": 4.5
+ },
+ "importancia": [
+  [
+   "perfil_normal",
+   1.2807
+  ],
+  [
+   "dist_plaza",
+   0.0831
+  ],
+  [
+   "dist_virgen",
+   0.059
+  ],
+  [
+   "longitude",
+   0.0551
+  ],
+  [
+   "dist_alameda",
+   0.0334
+  ],
+  [
+   "latitude",
+   0.0268
+  ],
+  [
+   "hora",
+   0.0137
+  ],
+  [
+   "ev_ofrenda",
+   0.0046
+  ],
+  [
+   "dia_semana",
+   0.0034
+  ],
+  [
+   "tipo_dia",
+   0.0032
+  ],
+  [
+   "ev_noche_fuegos",
+   0.0009
+  ],
+  [
+   "ev_mascleta",
+   0.0007
+  ],
+  [
+   "dias_hasta_19",
+   0.0002
+  ],
+  [
+   "periodo_fallas",
+   0.0
+  ],
+  [
+   "semana_grande",
+   0.0
+  ],
+  [
+   "ev_cremà",
+   0.0
+  ],
+  [
+   "ev_plantà",
+   -0.0002
+  ]
+ ]
+}
